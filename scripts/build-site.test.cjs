@@ -66,9 +66,11 @@ test('Permanent HTML preserves ended offers, safe coupons, and excludes draft bl
   const active={...ended,id:'tg-2',title:'Ativo'},bad={...ended,id:'tg-3',url:'https://amazon.com.br.evil.test/a'};
   const result=await build(root,out,{items:[ended,active,bad]},{items:[active]},false);
   const html=await fs.readFile(path.join(out,'oferta/tg-1/index.html'),'utf8');
-  assert.match(html,/Oferta encerrada/);assert.match(html,/VALEMAIS/);assert.match(html,/Preço da publicação/);assert.match(html,/Produto &lt;teste&gt;/);assert.match(html,/content="index,follow"/);assert.match(html,/https:\/\/despencou.com\/oferta\/tg-1\//);assert.doesNotMatch(html,/@type":"Offer"|Condições da publicação/);
+  assert.match(html,/Oferta encerrada/);assert.match(html,/VALEMAIS/);assert.match(html,/Preço da publicação/);assert.match(html,/Produto &lt;teste&gt;/);assert.match(html,/content="noindex,follow"/);assert.match(html,/https:\/\/despencou.com\/oferta\/tg-1\//);assert.doesNotMatch(html,/@type":"Offer"|Condições da publicação/);
+  const activeHtml=await fs.readFile(path.join(out,'oferta/tg-2/index.html'),'utf8');
+  assert.match(activeHtml,/content="index,follow"/);
   assert.equal(result.map['tg-3'],undefined);
-  const sitemap=await fs.readFile(path.join(out,'sitemap.xml'),'utf8');assert.match(sitemap,/\/oferta\/tg-1\//);assert.doesNotMatch(sitemap,/\/teste\/|rascunho|\/blog\//);
+  const sitemap=await fs.readFile(path.join(out,'sitemap.xml'),'utf8');assert.doesNotMatch(sitemap,/\/oferta\/tg-1\//);assert.match(sitemap,/\/oferta\/tg-2\//);assert.doesNotMatch(sitemap,/\/teste\/|rascunho|\/blog\//);
   for(const slug of ['', 'mercado-livre/','shopee/','amazon/']){assert.ok(sitemap.includes('https://despencou.com/cupons/'+slug));assert.match(await fs.readFile(path.join(out,'cupons',slug,'index.html'),'utf8'),/content="index,follow"/);}
   assert.match(await fs.readFile(path.join(out,'blog/index.html'),'utf8'),/noindex,follow/);
   await fs.writeFile(path.join(root,'content/articles.json'),JSON.stringify([{published:true,slug:'guia-pronto',title:'Guia',description:'Dicas',author:'Despencou',published_at:'2026-10-14',paragraphs:['Artigo revisado.']} ]));
@@ -143,7 +145,7 @@ test('Ended product HTML links to current related products, including later arch
   const ended=await fs.readFile(path.join(out,'oferta/tg-1/index.html'),'utf8');
   assert.match(ended,/Alternativas para esta oferta encerrada/);assert.match(ended,/href="#ofertas-relacionadas"/);
   assert.match(ended,/href="\/oferta\/tg-2\/"/);assert.doesNotMatch(ended,/href="\/oferta\/tg-3\/"/);
-  assert.match(ended,/content="index,follow"/);assert.match(ended,/href="https:\/\/despencou.com\/oferta\/tg-1\/"/);
+  assert.match(ended,/content="noindex,follow"/);assert.match(ended,/href="https:\/\/despencou.com\/oferta\/tg-1\/"/);
   const other=await fs.readFile(path.join(out,'oferta/tg-3/index.html'),'utf8');assert.doesNotMatch(other,/class="related-offers"/);
  }finally{await fs.rm(root,{recursive:true,force:true});}
 });

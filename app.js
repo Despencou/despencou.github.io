@@ -4,6 +4,8 @@
   const WPP = 'https://entrar.despencou.com/zaphome';
   const ML=window.DespencouMLCoupons;
   const pagination=window.DespencouPagination;
+  const Categories=window.DespencouCategories;
+  const PER_CATEGORY=8;
   const params=new URLSearchParams(location.search);
   const requestedCode=params.get('cupom')||'';
   const couponCode=/^[A-Za-z0-9_-]{2,40}$/.test(requestedCode)?DespencouCoupons.normalizeCode(requestedCode):'';
@@ -13,10 +15,10 @@
   let mlTab='today',mlOrder='recent';
   const shopCouponTabs={Shopee:'today',Amazon:'today'};
   let pageMap={},catalogPage=1;
-  let items = [], store = 'all', couponStore = 'Mercado Livre', order = 'recent', limit = 16, loaded = false;
+  let items = [], store = 'all', category = 'all', couponStore = 'Mercado Livre', order = 'category', limit = 16, loaded = false;
   try{
     const initial=JSON.parse(document.getElementById('home-initial-data')?.textContent||'null');
-    if(initial&&Array.isArray(initial.items)){items=initial.items;pageMap=initial.pageMap||{};catalogPage=Number.isSafeInteger(initial.page)&&initial.page>0?initial.page:1;}
+    if(initial&&Array.isArray(initial.items)){items=initial.items;pageMap=initial.pageMap||{};catalogPage=Number.isSafeInteger(initial.page)&&initial.page>0?initial.page:1;if(catalogPage>1)order='recent';}
   }catch{}
   const $ = s => document.querySelector(s);
   const normalize = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -72,22 +74,69 @@
       document.querySelector('link[rel=canonical]').href='https://despencou.com/';
     }
   }
+  function renderCategoryChips(baseOffers){
+    const bar=$('#category-filters');
+    if(!bar||!Categories)return;
+    const groups=Categories.group(baseOffers);
+    if(category!=='all'&&!groups.some(g=>g.id===category))category='all';
+    bar.replaceChildren();
+    const makeChip=(id,labelText,count)=>{
+      const b=element('button','chip'+(category===id?' on':''));
+      b.type='button';b.dataset.category=id;
+      b.append(document.createTextNode(labelText));
+      if(Number.isFinite(count))b.append(element('span','cat-badge',`(${count})`));
+      return b;
+    };
+    bar.append(makeChip('all','Todas',baseOffers.length));
+    groups.forEach(g=>bar.append(makeChip(g.id,`${g.icon} ${g.label}`,g.items.length)));
+  }
   function renderOffers() {
     const query=normalize($('#product-search').value);
     const source=couponFilter?archiveItems:items;
-    const filtered=source.filter(i=>i.kind==='offer' && (!couponFilter||DespencouCoupons.matchesCoupon(i,couponCode,offerCouponStore)) && (store==='all'||i.store===store) && normalize(i.title+' '+i.description).includes(query));
+    const storeFiltered=source.filter(i=>i.kind==='offer' && (!couponFilter||DespencouCoupons.matchesCoupon(i,couponCode,offerCouponStore)) && (store==='all'||i.store===store) && normalize(i.title+' '+i.description).includes(query));
+    renderCategoryChips(storeFiltered);
+    const filtered=category==='all'||!Categories?storeFiltered:storeFiltered.filter(i=>Categories.classify(i)===category);
     filtered.sort(order==='price' ? (a,b)=>a.price-b.price : (a,b)=>new Date(b.published_at)-new Date(a.published_at));
     if(loaded&&!couponFilter&&catalogPage>pagination.count(filtered.length))resetCatalogPage();
-    const offset=(catalogPage-1)*pagination.size;
     const grid=$('#g1');grid.replaceChildren();
-    filtered.slice(offset,offset+limit).forEach((i,n)=>{grid.append(offerCard(i));if(n===3)grid.append(groupCard());});
+    const showGrouped=!!(Categories&&!couponFilter&&catalogPage===1&&order==='category'&&category==='all'&&!query&&filtered.length);
+    grid.classList.toggle('grouped',showGrouped);
+    if(showGrouped){
+      const groups=Categories.group(filtered);
+      let rendered=0,ctaPlaced=false;
+      groups.forEach(g=>{
+        const section=element('section','category-section');
+        section.dataset.categorySection=g.id;
+        const header=element('div','category-header');
+        const h2=element('h2',null,`${g.icon} ${g.label} `);
+        h2.append(element('span','cat-count',`${g.items.length} oferta${g.items.length===1?'':'s'}`));
+        header.append(h2);
+        if(g.items.length>PER_CATEGORY){
+          const seeAll=element('button','category-see-all','Ver todas →');
+          seeAll.type='button';seeAll.dataset.seeCategory=g.id;
+          header.append(seeAll);
+        }
+        const subgrid=element('div','category-grid');
+        g.items.slice(0,PER_CATEGORY).forEach(item=>{
+          subgrid.append(offerCard(item));
+          rendered++;
+          if(!ctaPlaced&&rendered===4){subgrid.append(groupCard());ctaPlaced=true;}
+        });
+        section.append(header,subgrid);
+        grid.append(section);
+      });
+      $('#load-more').hidden=true;
+    }else{
+      const offset=(catalogPage-1)*pagination.size;
+      filtered.slice(offset,offset+limit).forEach((i,n)=>{grid.append(offerCard(i));if(n===3)grid.append(groupCard());});
+      if((couponFilter?archiveLoaded:loaded)&&!filtered.length)grid.append(element('p','empty',couponFilter?'Nenhuma oferta publicada com esse cupom foi encontrada nesta busca.':'Nenhuma oferta encontrada. Experimente outra busca, loja ou categoria.'));
+      $('#load-more').hidden=filtered.length<=offset+limit;
+    }
     window.loadOfferCardCommunity?.(grid);
-    if((couponFilter?archiveLoaded:loaded)&&!filtered.length)grid.append(element('p','empty',couponFilter?'Nenhuma oferta publicada com esse cupom foi encontrada nesta busca.':'Nenhuma oferta encontrada. Experimente outra busca ou loja.'));
-    $('#load-more').hidden=filtered.length<=offset+limit;
-    const nav=$('#catalog-pagination');nav.hidden=couponFilter||store!=='all'||order!=='recent'||!!query;
+    const nav=$('#catalog-pagination');nav.hidden=couponFilter||store!=='all'||category!=='all'||(order!=='recent'&&order!=='category')||!!query;
     nav.innerHTML=nav.hidden?'':pagination.render(filtered.length,catalogPage,limit);
     if(couponFilter)$('#feed-status').textContent=archiveLoaded?`${filtered.length} oferta(s) publicada(s) com esse cupom · Publicações antigas podem estar encerradas. Confira preço, estoque e validade na loja.`:archiveError?'Não foi possível consultar o histórico. Tente novamente em instantes.':'Buscando ofertas publicadas com esse cupom…';
-    else if(loaded)$('#feed-status').textContent=`${filtered.length} oferta(s) recente(s) · Preços e estoque podem mudar; confirme na loja.`;
+    else if(loaded)$('#feed-status').textContent=`${filtered.length} oferta(s) recente(s)${category!=='all'&&Categories?' em '+Categories.label(category):''} · Preços e estoque podem mudar; confirme na loja.`;
   }
   function couponCard(item) {
     const card=element('article','cp');
@@ -168,7 +217,9 @@
     document.querySelectorAll('[data-tab]').forEach(a=>{a.classList.toggle('on',a.dataset.tab===tab);a.setAttribute('aria-current',a.dataset.tab===tab?'page':'false');});
   }
   document.querySelectorAll('[data-store]').forEach(b=>b.addEventListener('click',()=>{store=b.dataset.store;resetCatalogPage();document.querySelectorAll('[data-store]').forEach(x=>x.classList.toggle('on',x===b));renderOffers();}));
-  document.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{order=b.dataset.sort;resetCatalogPage();document.querySelectorAll('[data-sort]').forEach(x=>x.classList.toggle('on',x===b));renderOffers();}));
+  document.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{order=b.dataset.sort;if(order==='category')category='all';resetCatalogPage();document.querySelectorAll('[data-sort]').forEach(x=>x.classList.toggle('on',x===b));renderOffers();}));
+  $('#category-filters')?.addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;resetCatalogPage();renderOffers();});
+  $('#g1')?.addEventListener('click',e=>{const b=e.target.closest('[data-see-category]');if(!b)return;category=b.dataset.seeCategory;resetCatalogPage();renderOffers();$('#catalog-start')?.scrollIntoView({behavior:'smooth',block:'start'});});
   document.querySelectorAll('[data-coupon-store]').forEach(b=>b.addEventListener('click',()=>{couponStore=b.dataset.couponStore;document.querySelectorAll('[data-coupon-store]').forEach(x=>x.classList.toggle('on',x===b));renderCoupons();}));
   document.querySelectorAll('[data-ml-coupon-tab]').forEach(b=>b.addEventListener('click',()=>{if(couponStore==='Mercado Livre')mlTab=b.dataset.mlCouponTab;else shopCouponTabs[couponStore]=b.dataset.mlCouponTab;renderCoupons();}));
   $('#ml-coupon-sort').addEventListener('change',e=>{mlOrder=e.target.value;renderCoupons();});

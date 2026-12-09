@@ -54,11 +54,11 @@ async function build(root,output,archive,feed,generatedOnly=false){
  async function write(file,text){const dest=path.join(output,file);await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,text);}
  for(const original of archive.items){
   if(original.kind!=='offer'||!/^tg-\d+$/.test(original.id)||!original.title||!Number.isFinite(original.price)||original.price<=0||!coupons.safeRetailer(original.url)||isNaN(new Date(original.published_at)))continue;
-  const item={...original,ended:!active.has(original.id)},url='/oferta/'+item.id+'/';map[item.id]=url;links.push(url);
+  const item={...original,ended:!active.has(original.id)},url='/oferta/'+item.id+'/';map[item.id]=url;if(!item.ended)links.push(url);
   const desc=`${item.title} na ${item.store}. Preço registrado: ${money(item.price)}. ${item.ended?'Oferta encerrada; consulte a loja.':'Confira o produto e os cupons da publicação.'}`;
   const schema={'@context':'https://schema.org','@type':'WebPage',name:item.title,url:BASE+url,description:desc,datePublished:item.published_at};
   const suggestions=related.select(item,catalog);
-  let html=shell(template,item.title,desc,url,offerBody(item,suggestions.length>0)+related.render(item,suggestions),`<script type="application/ld+json">${jsonScript(schema)}</script>`);
+  let html=shell(template,item.title,desc,url,offerBody(item,suggestions.length>0)+related.render(item,suggestions),`<script type="application/ld+json">${jsonScript(schema)}</script>`,!item.ended);
   html=html.replace('<div id="offer-detail">',`<div id="offer-detail" data-offer-id="${item.id}">`);
   await write('oferta/'+item.id+'/index.html',html);
  }
@@ -98,5 +98,3 @@ async function build(root,output,archive,feed,generatedOnly=false){
 }
 module.exports={build,offerBody};
 if(require.main===module)(async()=>{const root=path.resolve(__dirname,'..'),out=path.resolve(arg('--output',path.join(root,'_site')));await build(root,out,await source(arg('--archive',null),API+'/site-offers'),await source(arg('--feed',null),API+'/site-feed'),process.argv.includes('--generated-only'));})().catch(e=>{console.error(e.message);process.exit(1);});
-
-
