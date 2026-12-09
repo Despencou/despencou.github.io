@@ -2,8 +2,10 @@
 const coupons=require('../coupon-parser.js'),payments=require('../payment-parser.js');
 const pagination=require('../catalog-pagination.js');
 const categories=require('../offer-categories.js');
+const BASE='https://despencou.com';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
+const jsonScript=d=>JSON.stringify(d).replace(/</g,'\\u003c');
 const age=(stamp,now)=>{const minutes=Math.max(0,Math.floor((now-new Date(stamp))/60000));return minutes<1?'agora':minutes<60?`há ${minutes} min`:minutes<1440?`há ${Math.floor(minutes/60)} h`:`há ${Math.floor(minutes/1440)} dia(s)`;};
 function card(item,map,now){
  const url=map[item.id]||'/oferta/?id='+encodeURIComponent(item.id);
@@ -14,9 +16,16 @@ function card(item,map,now){
 const group='<div class="feedcta"><h3>Receba antes de acabar</h3><div>As ofertas mais quentes saem primeiro no grupo.</div><div class="cta"><a class="btn wa" href="https://entrar.despencou.com/zaphome" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="btn tg" href="https://t.me/despencou" target="_blank" rel="noopener noreferrer">Telegram</a></div></div>';
 function blogCards(posts){return posts.map(p=>`<article class="post">${/^\/assets\/blog\/[a-z0-9/-]+\.(?:webp|png|svg)$/.test(p.image||'')?`<a class="blog-thumb" href="${esc(p.url)}" aria-label="${esc(p.title)}"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" decoding="async"></a>`:''}<div class="b"><h3><a href="${esc(p.url)}">${esc(p.title)}</a></h3><p class="t">${esc(p.description)}</p></div></article>`).join('');}
 function offers(feed){return feed.items.filter(i=>i.kind==='offer'&&/^tg-\d+$/.test(i.id||'')&&typeof i.title==='string'&&coupons.safeRetailer(i.url)&&Number.isFinite(i.price)&&i.price>0&&Number.isFinite(Date.parse(i.published_at))).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));}
-function categoryChips(all){
- const groups=categories.group(all);
- return `<button type="button" class="chip on" data-category="all">Todas<span class="cat-badge">(${all.length})</span></button>`+groups.map(g=>`<button type="button" class="chip" data-category="${esc(g.id)}">${g.icon} ${esc(g.label)}<span class="cat-badge">(${g.items.length})</span></button>`).join('');
+function categoryChips(all,activeCategory='all'){
+ const counts=Object.fromEntries(categories.group(all).map(g=>[g.id,g.items.length]));
+ const allChip=`<a class="chip${activeCategory==='all'?' on':''}" href="/" data-category="all">Todas<span class="cat-badge">(${all.length})</span></a>`;
+ const items=categories.list.filter(c=>c.indexable||counts[c.id]>0).map(c=>{
+  const count=counts[c.id]||0;
+  const active=activeCategory===c.id?' on':'';
+  if(c.indexable)return `<a class="chip${active}" href="${c.url}" data-category="${esc(c.id)}">${c.icon} ${esc(c.label)}<span class="cat-badge">(${count})</span></a>`;
+  return `<button type="button" class="chip${active}" data-category="${esc(c.id)}">${c.icon} ${esc(c.label)}<span class="cat-badge">(${count})</span></button>`;
+ }).join('');
+ return allChip+items;
 }
 function groupedCards(initial,all,map,now){
  const totals=Object.fromEntries(categories.group(all).map(g=>[g.id,g.items.length]));
@@ -30,7 +39,11 @@ function groupedCards(initial,all,map,now){
    return html;
   }).join('');
   const total=totals[g.id]||g.items.length;
-  return `<section class="category-section" data-category-section="${esc(g.id)}"><div class="category-header"><h2>${g.icon} ${esc(g.label)} <span class="cat-count">${total} oferta${total===1?'':'s'}</span></h2>${total>g.items.length?`<button type="button" class="category-see-all" data-see-category="${esc(g.id)}">Ver todas →</button>`:''}</div><div class="category-grid">${cards}</div></section>`;
+  const titleHtml=g.indexable?`<a href="${g.url}">${g.icon} ${esc(g.label)}</a>`:`${g.icon} ${esc(g.label)}`;
+  const seeAll=g.indexable
+   ?`<a class="category-see-all" href="${g.url}">Ver todas →</a>`
+   :(total>g.items.length?`<button type="button" class="category-see-all" data-see-category="${esc(g.id)}">Ver todas →</button>`:'');
+  return `<section class="category-section" data-category-section="${esc(g.id)}"><div class="category-header"><h2>${titleHtml} <span class="cat-count">${total} oferta${total===1?'':'s'}</span></h2>${seeAll}</div><div class="category-grid">${cards}</div></section>`;
  });
  return sections.join('');
 }
@@ -42,13 +55,13 @@ function render(template,feed,map,posts,now=new Date(),page=1){
  const cards=grouped?groupedCards(initial,all,map,now):initial.map((item,n)=>card(item,map,now)+(n===3?group:'')).join('');
  const articles=posts.filter(p=>/^\/blog\/[a-z0-9-]+\/$/.test(p.url||''));
  let html=template.replace('<div class="grid" id="g1"></div>',()=>`<div class="grid${grouped?' grouped':''}" id="g1">${cards||'<p class="empty">Nenhuma oferta disponível agora. Acompanhe o grupo para receber as próximas.</p>'}</div>`)
-  .replace('<div class="categories" id="category-filters" aria-label="Filtrar por categoria"><button type="button" class="chip on" data-category="all">Todas</button></div>',()=>`<div class="categories" id="category-filters" aria-label="Filtrar por categoria">${categoryChips(all)}</div>`)
+  .replace('<div class="categories" id="category-filters" aria-label="Filtrar por categoria"><button type="button" class="chip on" data-category="all">Todas</button></div>',()=>`<div class="categories" id="category-filters" aria-label="Filtrar por categoria">${categoryChips(all,'all')}</div>`)
   .replace('Carregando ofertas do Telegram…',()=>`Ofertas registradas na última atualização · Preços e estoque podem mudar; confirme na loja.`)
   .replace(/(<div class="blog" id="home-blog">)[\s\S]*?(<\/div>\s*<\/div>\s*<\/main>)/,()=>`<div class="blog" id="home-blog">${blogCards(articles)}</div></div></main>`)
   .replace(/<div class="blog" id="blog-list">[\s\S]*?<\/div><\/section>/,()=>`<div class="blog" id="blog-list">${blogCards(articles)}</div></section>`)
   .replace('Em breve, dicas para escolher produtos e aproveitar descontos.','Dicas para escolher produtos e aproveitar descontos.')
   .replace('href="#blog">Ver blog','href="/blog/">Ver blog')
-  .replace('./app.js?v=cupons-relevantes-20261104','./app.js?v=categorias-20261209')
+  .replace('./app.js?v=cupons-relevantes-20261104','./app.js?v=categorias-url-20261209')
   .replace('<nav id="catalog-pagination" class="catalog-pagination" aria-label="Páginas de ofertas"></nav>',()=>`<nav id="catalog-pagination" class="catalog-pagination" aria-label="Páginas de ofertas">${pagination.render(all.length,page)}</nav>`);
  const seed=JSON.stringify({items:initial,page,total:all.length,pageMap:Object.fromEntries(initial.filter(i=>map[i.id]).map(i=>[i.id,map[i.id]]))}).replace(/</g,'\\u003c');
  html=html.replace('<script src="./coupon-parser.js',()=>`<script id="home-initial-data" type="application/json">${seed}</script><script src="./coupon-parser.js`);
@@ -62,4 +75,45 @@ function render(template,feed,map,posts,now=new Date(),page=1){
  }
  return html;
 }
-module.exports={render,offers};
+function renderCategory(template,feed,map,posts,categoryId,now=new Date()){
+ const cat=categories.byId(categoryId);
+ if(!cat||!cat.indexable)throw Error('Invalid indexable category: '+categoryId);
+ const all=offers(feed);
+ const catOffers=all.filter(i=>categories.classify(i)===cat.id);
+ const initial=catOffers.slice(0,pagination.size);
+ const cards=initial.map((item,n)=>card(item,map,now)+(n===3?group:'')).join('');
+ const articles=posts.filter(p=>/^\/blog\/[a-z0-9-]+\/$/.test(p.url||''));
+ const schema={
+  '@context':'https://schema.org',
+  '@graph':[
+   {'@type':'CollectionPage',name:`Ofertas de ${cat.label}`,description:cat.description,url:BASE+cat.url,isPartOf:{'@type':'WebSite',name:'Despencou',url:BASE}},
+   {'@type':'BreadcrumbList',itemListElement:[
+    {'@type':'ListItem',position:1,name:'Ofertas',item:BASE+'/'},
+    {'@type':'ListItem',position:2,name:cat.label,item:BASE+cat.url}
+   ]}
+  ]
+ };
+ const seoHead=`<meta name="robots" content="index,follow"><meta property="og:title" content="${esc(cat.seoTitle)} | Despencou"><meta property="og:description" content="${esc(cat.description)}"><meta property="og:url" content="${BASE+cat.url}"><script type="application/ld+json">${jsonScript(schema)}</script>`;
+ const heroInner=`<nav class="category-breadcrumb" aria-label="Navegação"><a href="/">Ofertas</a><span>/</span><span>${esc(cat.label)}</span></nav><h1>${cat.icon} Ofertas de ${esc(cat.label)}</h1><p>${esc(cat.intro)}</p><div class="cta"><a class="btn wa big" href="https://entrar.despencou.com/zaphome" target="_blank" rel="noopener">Quero entrar no grupo do WhatsApp</a></div>`;
+ let html=template
+  .replace(/<title>.*?<\/title>/,()=>`<title>${esc(cat.seoTitle)} | Despencou</title>`)
+  .replace(/<meta name="description" content="[^"]*">/,()=>`<meta name="description" content="${esc(cat.description)}">`)
+  .replace('<link rel="canonical" href="https://despencou.com/">',()=>`<link rel="canonical" href="${BASE+cat.url}">${seoHead}`)
+  .replace(/<div class="hero">\s*<div>[\s\S]*?<\/div>\s*<img class="mascot"/,()=>`<div class="hero"><div>${heroInner}</div><img class="mascot"`)
+  .replace('<div class="grid" id="g1"></div>',()=>`<div class="grid" id="g1">${cards||`<p class="empty">Nenhuma oferta ativa em ${esc(cat.label)} no momento. Confira outras categorias ou entre no grupo para receber as próximas.</p>`}</div>`)
+  .replace('<div class="categories" id="category-filters" aria-label="Filtrar por categoria"><button type="button" class="chip on" data-category="all">Todas</button></div>',()=>`<div class="categories" id="category-filters" aria-label="Filtrar por categoria">${categoryChips(all,cat.id)}</div>`)
+  .replace('Carregando ofertas do Telegram…',()=>`${catOffers.length} oferta(s) recente(s) em ${cat.label} · Preços e estoque podem mudar; confirme na loja.`)
+  .replace(/(<div class="blog" id="home-blog">)[\s\S]*?(<\/div>\s*<\/div>\s*<\/main>)/,()=>`<div class="blog" id="home-blog">${blogCards(articles)}</div></div></main>`)
+  .replace(/<div class="blog" id="blog-list">[\s\S]*?<\/div><\/section>/,()=>`<div class="blog" id="blog-list">${blogCards(articles)}</div></section>`)
+  .replace('Em breve, dicas para escolher produtos e aproveitar descontos.','Dicas para escolher produtos e aproveitar descontos.')
+  .replace('href="#blog">Ver blog','href="/blog/">Ver blog')
+  .replace('./app.js?v=cupons-relevantes-20261104','./app.js?v=categorias-url-20261209')
+  .replace('<button type="button" data-sort="category" class="on">Por categoria</button>','')
+  .replace('data-sort="recent"','data-sort="recent" class="on"')
+  .replace(/(src|href)="\.\//g,'$1="/')
+  .replace(/href="#(ofertas|blog)"/g,'href="/#$1"');
+ const seed=JSON.stringify({items:initial,page:1,total:catOffers.length,category:cat.id,pageMap:Object.fromEntries(initial.filter(i=>map[i.id]).map(i=>[i.id,map[i.id]]))}).replace(/</g,'\\u003c');
+ html=html.replace('<script src="/coupon-parser.js',()=>`<script id="home-initial-data" type="application/json">${seed}</script><script src="/coupon-parser.js`);
+ return html;
+}
+module.exports={render,renderCategory,offers};

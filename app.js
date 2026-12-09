@@ -14,11 +14,16 @@
   let archiveItems=[],archiveLoaded=false,archiveError=false;
   let mlTab='today',mlOrder='recent';
   const shopCouponTabs={Shopee:'today',Amazon:'today'};
-  let pageMap={},catalogPage=1;
+  let pageMap={},catalogPage=1,pageCategory='';
   let items = [], store = 'all', category = 'all', couponStore = 'Mercado Livre', order = 'category', limit = 16, loaded = false;
   try{
     const initial=JSON.parse(document.getElementById('home-initial-data')?.textContent||'null');
-    if(initial&&Array.isArray(initial.items)){items=initial.items;pageMap=initial.pageMap||{};catalogPage=Number.isSafeInteger(initial.page)&&initial.page>0?initial.page:1;if(catalogPage>1)order='recent';}
+    if(initial&&Array.isArray(initial.items)){
+      items=initial.items;pageMap=initial.pageMap||{};
+      catalogPage=Number.isSafeInteger(initial.page)&&initial.page>0?initial.page:1;
+      if(typeof initial.category==='string'&&initial.category){pageCategory=initial.category;category=initial.category;order='recent';}
+      else if(catalogPage>1)order='recent';
+    }
   }catch{}
   const $ = s => document.querySelector(s);
   const normalize = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -77,18 +82,21 @@
   function renderCategoryChips(baseOffers){
     const bar=$('#category-filters');
     if(!bar||!Categories)return;
-    const groups=Categories.group(baseOffers);
-    if(category!=='all'&&!groups.some(g=>g.id===category))category='all';
+    const counts=Object.fromEntries(Categories.group(baseOffers).map(g=>[g.id,g.items.length]));
+    if(!pageCategory&&category!=='all'&&!counts[category])category='all';
     bar.replaceChildren();
-    const makeChip=(id,labelText,count)=>{
-      const b=element('button','chip'+(category===id?' on':''));
-      b.type='button';b.dataset.category=id;
-      b.append(document.createTextNode(labelText));
-      if(Number.isFinite(count))b.append(element('span','cat-badge',`(${count})`));
-      return b;
+    const makeChip=(id,labelText,count,href)=>{
+      const el=element(href?'a':'button','chip'+(category===id?' on':''));
+      if(href)el.href=href;else el.type='button';
+      el.dataset.category=id;
+      el.append(document.createTextNode(labelText));
+      if(Number.isFinite(count))el.append(element('span','cat-badge',`(${count})`));
+      return el;
     };
-    bar.append(makeChip('all','Todas',baseOffers.length));
-    groups.forEach(g=>bar.append(makeChip(g.id,`${g.icon} ${g.label}`,g.items.length)));
+    bar.append(makeChip('all','Todas',baseOffers.length,'/'));
+    Categories.list.filter(c=>c.indexable||counts[c.id]>0).forEach(c=>{
+      bar.append(makeChip(c.id,`${c.icon} ${c.label}`,counts[c.id]||0,c.indexable?c.url:''));
+    });
   }
   function renderOffers() {
     const query=normalize($('#product-search').value);
@@ -97,9 +105,9 @@
     renderCategoryChips(storeFiltered);
     const filtered=category==='all'||!Categories?storeFiltered:storeFiltered.filter(i=>Categories.classify(i)===category);
     filtered.sort(order==='price' ? (a,b)=>a.price-b.price : (a,b)=>new Date(b.published_at)-new Date(a.published_at));
-    if(loaded&&!couponFilter&&catalogPage>pagination.count(filtered.length))resetCatalogPage();
+    if(loaded&&!couponFilter&&!pageCategory&&catalogPage>pagination.count(filtered.length))resetCatalogPage();
     const grid=$('#g1');grid.replaceChildren();
-    const showGrouped=!!(Categories&&!couponFilter&&catalogPage===1&&order==='category'&&category==='all'&&!query&&filtered.length);
+    const showGrouped=!!(Categories&&!couponFilter&&!pageCategory&&catalogPage===1&&order==='category'&&category==='all'&&!query&&filtered.length);
     grid.classList.toggle('grouped',showGrouped);
     if(showGrouped){
       const groups=Categories.group(filtered);
@@ -108,10 +116,21 @@
         const section=element('section','category-section');
         section.dataset.categorySection=g.id;
         const header=element('div','category-header');
-        const h2=element('h2',null,`${g.icon} ${g.label} `);
+        const h2=element('h2');
+        if(g.indexable){
+          const a=element('a',null,`${g.icon} ${g.label}`);
+          a.href=g.url;
+          h2.append(a,document.createTextNode(' '));
+        }else{
+          h2.append(document.createTextNode(`${g.icon} ${g.label} `));
+        }
         h2.append(element('span','cat-count',`${g.items.length} oferta${g.items.length===1?'':'s'}`));
         header.append(h2);
-        if(g.items.length>PER_CATEGORY){
+        if(g.indexable){
+          const seeAll=element('a','category-see-all','Ver todas →');
+          seeAll.href=g.url;
+          header.append(seeAll);
+        }else if(g.items.length>PER_CATEGORY){
           const seeAll=element('button','category-see-all','Ver todas →');
           seeAll.type='button';seeAll.dataset.seeCategory=g.id;
           header.append(seeAll);
@@ -133,7 +152,7 @@
       $('#load-more').hidden=filtered.length<=offset+limit;
     }
     window.loadOfferCardCommunity?.(grid);
-    const nav=$('#catalog-pagination');nav.hidden=couponFilter||store!=='all'||category!=='all'||(order!=='recent'&&order!=='category')||!!query;
+    const nav=$('#catalog-pagination');nav.hidden=couponFilter||!!pageCategory||store!=='all'||category!=='all'||(order!=='recent'&&order!=='category')||!!query;
     nav.innerHTML=nav.hidden?'':pagination.render(filtered.length,catalogPage,limit);
     if(couponFilter)$('#feed-status').textContent=archiveLoaded?`${filtered.length} oferta(s) publicada(s) com esse cupom · Publicações antigas podem estar encerradas. Confira preço, estoque e validade na loja.`:archiveError?'Não foi possível consultar o histórico. Tente novamente em instantes.':'Buscando ofertas publicadas com esse cupom…';
     else if(loaded)$('#feed-status').textContent=`${filtered.length} oferta(s) recente(s)${category!=='all'&&Categories?' em '+Categories.label(category):''} · Preços e estoque podem mudar; confirme na loja.`;
@@ -218,7 +237,7 @@
   }
   document.querySelectorAll('[data-store]').forEach(b=>b.addEventListener('click',()=>{store=b.dataset.store;resetCatalogPage();document.querySelectorAll('[data-store]').forEach(x=>x.classList.toggle('on',x===b));renderOffers();}));
   document.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{order=b.dataset.sort;if(order==='category')category='all';resetCatalogPage();document.querySelectorAll('[data-sort]').forEach(x=>x.classList.toggle('on',x===b));renderOffers();}));
-  $('#category-filters')?.addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;resetCatalogPage();renderOffers();});
+  $('#category-filters')?.addEventListener('click',e=>{const b=e.target.closest('button[data-category]');if(!b)return;category=b.dataset.category;resetCatalogPage();renderOffers();});
   $('#g1')?.addEventListener('click',e=>{const b=e.target.closest('[data-see-category]');if(!b)return;category=b.dataset.seeCategory;resetCatalogPage();renderOffers();$('#catalog-start')?.scrollIntoView({behavior:'smooth',block:'start'});});
   document.querySelectorAll('[data-coupon-store]').forEach(b=>b.addEventListener('click',()=>{couponStore=b.dataset.couponStore;document.querySelectorAll('[data-coupon-store]').forEach(x=>x.classList.toggle('on',x===b));renderCoupons();}));
   document.querySelectorAll('[data-ml-coupon-tab]').forEach(b=>b.addEventListener('click',()=>{if(couponStore==='Mercado Livre')mlTab=b.dataset.mlCouponTab;else shopCouponTabs[couponStore]=b.dataset.mlCouponTab;renderCoupons();}));

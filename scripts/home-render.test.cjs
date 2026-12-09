@@ -87,4 +87,38 @@ test('Home page groups offers by category and renders category filter chips',()=
  assert.match(html,/data-category-section="tecnologia"/);
  assert.match(html,/data-category-section="suplementos"/);
  assert.match(html,/data-category="moda"/);
+ assert.match(html,/href="\/ofertas\/moda-e-calcados\/"/);
+ assert.match(html,/href="\/ofertas\/suplementos-e-saude\/"/);
+});
+test('Build emits indexable static category pages with SEO metadata and includes them in sitemap',async()=>{
+ const root=await fs.promises.mkdtemp(require('node:os').tmpdir()+'/category-pages-'),out=path.join(root,'out');
+ try{
+  await fs.promises.mkdir(path.join(root,'oferta'));await fs.promises.mkdir(path.join(root,'content'));
+  await fs.promises.copyFile(path.join(__dirname,'../oferta/index.html'),path.join(root,'oferta/index.html'));
+  await fs.promises.writeFile(path.join(root,'index.html'),template);await fs.promises.writeFile(path.join(root,'content/articles.json'),'[]');
+  const items=[
+   {...offer,id:'tg-10',title:'Tênis Nike Revolution'},
+   {...offer,id:'tg-11',title:'Creatina Growth 250g'},
+   {...offer,id:'tg-12',title:'Monitor Asus TUF 27'}
+  ];
+  const {build}=require('./build-site.cjs');await build(root,out,{items},{items},true);
+  const sitemap=await fs.promises.readFile(path.join(out,'sitemap.xml'),'utf8');
+  for(const slug of ['moda-e-calcados','tecnologia-e-games','casa-e-cozinha','beleza-e-cuidados','suplementos-e-saude','ferramentas-e-auto','lazer-livros-e-mercado']){
+   assert.ok(sitemap.includes(`https://despencou.com/ofertas/${slug}/`));
+  }
+  assert.doesNotMatch(sitemap,/outras-ofertas/);
+  const supHtml=await fs.promises.readFile(path.join(out,'ofertas/suplementos-e-saude/index.html'),'utf8');
+  assert.match(supHtml,/<link rel="canonical" href="https:\/\/despencou.com\/ofertas\/suplementos-e-saude\/">/);
+  assert.match(supHtml,/content="index,follow"/);
+  assert.match(supHtml,/CollectionPage/);
+  assert.match(supHtml,/BreadcrumbList/);
+  assert.match(supHtml,/<h1>.*Ofertas de Suplementos e Saúde<\/h1>/);
+  assert.match(supHtml,/href="\/oferta\/tg-11\/"/);
+  assert.doesNotMatch(supHtml,/href="\/oferta\/tg-10\/"/);
+  assert.doesNotMatch(supHtml,/href="\/oferta\/tg-12\/"/);
+  assert.doesNotMatch(supHtml,/(src|href)="\.\//);
+  const data=JSON.parse(supHtml.match(/<script id="home-initial-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(data.category,'suplementos');
+  assert.deepEqual(data.items.map(i=>i.id),['tg-11']);
+ }finally{await fs.promises.rm(root,{recursive:true,force:true});}
 });

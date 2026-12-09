@@ -1,16 +1,65 @@
 'use strict';
 (function(root){
  const LIST=[
-  {id:'moda',label:'Moda e Calçados',icon:'👟'},
-  {id:'tecnologia',label:'Tecnologia e Games',icon:'💻'},
-  {id:'casa',label:'Casa e Cozinha',icon:'🏠'},
-  {id:'beleza',label:'Beleza e Cuidados',icon:'✨'},
-  {id:'suplementos',label:'Suplementos e Saúde',icon:'💪'},
-  {id:'ferramentas',label:'Ferramentas e Auto',icon:'🛠️'},
-  {id:'lazer',label:'Lazer, Livros e Mercado',icon:'🎯'},
-  {id:'outros',label:'Outras Ofertas',icon:'🛍️'}
+  {
+   id:'moda',slug:'moda-e-calcados',url:'/ofertas/moda-e-calcados/',indexable:true,
+   label:'Moda e Calçados',icon:'👟',
+   seoTitle:'Ofertas de Moda e Calçados – Tênis, Roupas e Acessórios',
+   description:'Promoções de tênis, camisetas, roupas, bolsas e acessórios na Shopee, Mercado Livre e Amazon. Ofertas atualizadas todos os dias no Despencou.',
+   intro:'Seleção atualizada de promoções de tênis, roupas, relógios, mochilas e acessórios na Shopee, Mercado Livre e Amazon.'
+  },
+  {
+   id:'tecnologia',slug:'tecnologia-e-games',url:'/ofertas/tecnologia-e-games/',indexable:true,
+   label:'Tecnologia e Games',icon:'💻',
+   seoTitle:'Ofertas de Tecnologia e Games – Celulares, Monitores e Fones',
+   description:'Promoções de smartphones, notebooks, monitores, fones bluetooth, smartwatches e games na Shopee, Mercado Livre e Amazon.',
+   intro:'Ofertas recentes de celulares, monitores, fones, smartwatches, notebooks e acessórios gamer nas principais lojas.'
+  },
+  {
+   id:'casa',slug:'casa-e-cozinha',url:'/ofertas/casa-e-cozinha/',indexable:true,
+   label:'Casa e Cozinha',icon:'🏠',
+   seoTitle:'Ofertas de Casa e Cozinha – Eletrodomésticos e Utilidades',
+   description:'Promoções de air fryer, panelas, eletrodomésticos, móveis e utilidades domésticas na Shopee, Mercado Livre e Amazon.',
+   intro:'Promoções atualizadas de air fryer, panelas, eletrodomésticos, organização e itens para casa e cozinha.'
+  },
+  {
+   id:'beleza',slug:'beleza-e-cuidados',url:'/ofertas/beleza-e-cuidados/',indexable:true,
+   label:'Beleza e Cuidados',icon:'✨',
+   seoTitle:'Ofertas de Beleza e Cuidados – Perfumes, Cabelos e Skincare',
+   description:'Promoções de perfumes, shampoos, protetor solar, hidratantes e cuidados pessoais na Shopee, Mercado Livre e Amazon.',
+   intro:'Ofertas de perfumes, produtos capilares, skincare, higiene e cuidados pessoais atualizadas diariamente.'
+  },
+  {
+   id:'suplementos',slug:'suplementos-e-saude',url:'/ofertas/suplementos-e-saude/',indexable:true,
+   label:'Suplementos e Saúde',icon:'💪',
+   seoTitle:'Ofertas de Suplementos e Saúde – Creatina, Whey e Vitaminas',
+   description:'Promoções de creatina, whey protein, vitaminas, ômega 3 e barras de proteína na Shopee, Mercado Livre e Amazon.',
+   intro:'Seleção de ofertas de creatina, whey protein, multivitamínicos, ômega 3 e suplementação esportiva.'
+  },
+  {
+   id:'ferramentas',slug:'ferramentas-e-auto',url:'/ofertas/ferramentas-e-auto/',indexable:true,
+   label:'Ferramentas e Auto',icon:'🛠️',
+   seoTitle:'Ofertas de Ferramentas e Auto – Parafusadeiras e Acessórios',
+   description:'Promoções de parafusadeiras, furadeiras, jogos de chaves, lavadoras de alta pressão e itens automotivos.',
+   intro:'Ofertas de ferramentas elétricas e manuais, iluminação, pintura e acessórios automotivos.'
+  },
+  {
+   id:'lazer',slug:'lazer-livros-e-mercado',url:'/ofertas/lazer-livros-e-mercado/',indexable:true,
+   label:'Lazer, Livros e Mercado',icon:'🎯',
+   seoTitle:'Ofertas de Lazer, Livros e Mercado – Bebidas, Pet e Mais',
+   description:'Promoções de livros, papelaria, brinquedos, camping, itens pet, bebidas e mercado na Shopee, Mercado Livre e Amazon.',
+   intro:'Promoções de livros, brinquedos, camping, mercado, bebidas e produtos para pets.'
+  },
+  {
+   id:'outros',slug:'',url:'',indexable:false,
+   label:'Outras Ofertas',icon:'🛍️',
+   seoTitle:'Outras Ofertas',
+   description:'Outras ofertas recentes no Despencou.',
+   intro:'Outras promoções recentes no Despencou.'
+  }
  ];
  const BY_ID=Object.fromEntries(LIST.map(c=>[c.id,c]));
+ const INDEXABLE=LIST.filter(c=>c.indexable);
  const RULES=[
   ['suplementos',/\b(?:creatinas?|whey|proteinas?|protein|pre treino|bcaa|glutamina|omega 3|vitaminas?|multivitaminicos?|polivitaminicos?|complexo b|colageno|melatonina|magnesio|pasta de amendoim|barras? de proteina|hipercaloricos?|termogenicos?|coqueteleiras?|isotonicos?|eletrolitos?|probioticos?|zinco|biotina|l carnitina|beta alanina|albumina|caseina|suplementos?)\b/],
   ['beleza',/\b(?:perfumes?|colonias?|eau de|edp|edt|body splash|shower gel|o boticario|shampoos?|condicionador(?:es)?|mascaras? capilar|kit capilar|capilar|protetor(?:es)? solar|hidratantes?|serums?|cremes? facial|cremes? corporal|desodorantes?|antitranspirantes?|sabonetes?|maquiagem|batons?|batom|base liquida|rimel|corretivo|escovas? secadora|secador(?:es)? de cabelo|chapinhas?|pranchas?|barbeador(?:es)?|aparador(?:es)?|depilador(?:es)?|escovas? dental|escovas? eletrica|cremes? dental|pastas? de dente|oral b|listerine|fios? dental|enxaguantes?|oleos? corporal|oleos? capilar|gel de limpeza|agua micelar|esfoliantes?|locao|locoes|pomadas? modeladora|ceras? capilar|gloss|blush|po compacto|acetinados?)\b/],
@@ -28,8 +77,10 @@
   for(const [id,pattern] of RULES){if(pattern.test(title))return id;}
   return 'outros';
  }
+ function byId(id){return BY_ID[id]||null;}
  function label(id){return (BY_ID[id]||BY_ID.outros).label;}
  function icon(id){return (BY_ID[id]||BY_ID.outros).icon;}
+ function url(id){return (BY_ID[id]&&BY_ID[id].url)||'';}
  function group(items){
   const buckets=new Map(LIST.map(c=>[c.id,[]]));
   for(const item of items){
@@ -38,6 +89,6 @@
   }
   return LIST.map(c=>({...c,items:buckets.get(c.id)})).filter(c=>c.items.length>0);
  }
- const api={list:LIST,classify,label,icon,group,normalize};
+ const api={list:LIST,indexable:INDEXABLE,byId,classify,label,icon,url,group,normalize};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DespencouCategories=api;
 })(typeof window!=='undefined'?window:globalThis);
