@@ -1,18 +1,20 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const ml=require('../ml-coupon-tabs.js');
-const source={id:'source',kind:'coupon',store:'Mercado Livre',source:'ml-coupon-page',code:'DUPLICADO',title:'20% desconto',discount_type:'percent',discount_value:20,min_purchase:149,max_discount:100,valid_from:'2026-10-14',valid_until:'2026-10-15'};
-const old={...source,id:'old',code:'ANTIGO',valid_from:'2026-10-12',valid_until:'2026-10-14',discount_value:30,min_purchase:50,max_discount:300};
+const source={id:'source',kind:'coupon',store:'Mercado Livre',source:'ml-coupon-page',code:'DUPLICADO',title:'20% desconto',discount_type:'percent',discount_value:20,min_purchase:149,max_discount:100,first_seen_at:'2026-10-14T12:00:00Z',published_at:'2026-10-14T12:00:00Z',valid_from:'2026-10-14',valid_until:'2026-10-15'};
+const old={...source,id:'old',code:'ANTIGO',first_seen_at:'2026-10-12T12:00:00Z',valid_from:'2026-10-12',valid_until:'2026-10-14',discount_value:30,min_purchase:50,max_discount:300};
 const telegram={id:'tg-1',kind:'coupon',store:'Mercado Livre',code:'DUPLICADO',published_at:'2026-10-14T20:00:00Z'};
-const yesterday={...telegram,id:'tg-2',published_at:'2026-10-13T20:00:00Z'};
-const first={...source,id:'first',title:'50% de desconto · Primeira compra',category:'Primeira compra',discount_value:50};
-const items=[source,old,telegram,yesterday,first];
+const telegramFirst={id:'tg-first',kind:'coupon',store:'Mercado Livre',code:'TGPRIMEIRO',published_at:'2026-10-14T11:00:00Z'};
+const sourceAfterTg={...source,id:'source-after-tg',code:'TGPRIMEIRO',first_seen_at:'2026-10-14T15:00:00Z',published_at:'2026-10-14T15:00:00Z'};
+const yesterday={id:'tg-2',kind:'coupon',store:'Mercado Livre',code:'ONTEMTG',published_at:'2026-10-13T20:00:00Z'};
+const first={...source,id:'first',code:'PRIMEIRA50',title:'50% de desconto · Primeira compra',category:'Primeira compra',discount_value:50};
+const items=[source,old,telegram,telegramFirst,sourceAfterTg,yesterday,first];
 test('Brazilian calendar day is used around midnight',()=>{
  assert.equal(ml.day('2026-10-15T01:00:00Z'),'2026-10-14');assert.equal(ml.day('2026-10-15T04:00:00Z'),'2026-10-15');
 });
-test('Mercado Livre excludes Telegram coupons from every tab and the home',()=>{
- assert.deepEqual(ml.section(items,'today','2026-10-14').map(i=>i.id),['source']);
+test('Mercado Livre merges site and Telegram coupons with bidirectional first-seen deduplication',()=>{
+ assert.deepEqual(ml.section(items,'today','2026-10-14').map(i=>i.id),['source','tg-first']);
  assert.deepEqual(ml.section(items,'expires','2026-10-14').map(i=>i.id),['old']);
- assert.deepEqual(ml.section(items,'all','2026-10-14').map(i=>i.id),['source','old']);
+ assert.deepEqual(ml.section(items,'all','2026-10-14').map(i=>i.id),['source','old','tg-first','tg-2']);
 });
 test('The three sort choices use percentage, relevance and maximum discount separately',()=>{
  const cash={...source,id:'cash',discount_type:'reais',discount_value:500,max_discount:500,min_purchase:1000};
@@ -26,15 +28,15 @@ test('The three sort choices use percentage, relevance and maximum discount sepa
  assert.equal(new URL(ml.destination).searchParams.get('matt_tool'),'32116382');assert.equal(new URL(ml.destination).searchParams.get('forceInApp'),'true');
 });
 
-test('Home coupons include only today imported ML launches',()=>{
+test('Home coupons include today imported and deduplicated Telegram ML launches',()=>{
  const shopee={...telegram,id:'shopee-old',store:'Shopee',published_at:'2026-10-13T20:00:00Z'};
  const amazon={...telegram,id:'amazon-today',store:'Amazon'};
  const shopeeToday={...shopee,id:'shopee-today',published_at:telegram.published_at};
- const data=[shopee,old,yesterday,source,telegram,amazon,shopeeToday,first];
- assert.deepEqual(new Set(ml.homeSection(data,'2026-10-14').map(i=>i.id)),new Set(['source']));
+ const data=[shopee,old,yesterday,source,telegram,telegramFirst,sourceAfterTg,amazon,shopeeToday,first];
+ assert.deepEqual(new Set(ml.homeSection(data,'2026-10-14').map(i=>i.id)),new Set(['source','tg-first']));
  assert.deepEqual(ml.homeSection(data,'2026-10-15'),[]);
- const midnight={...telegram,id:'midnight',published_at:'2026-10-15T02:59:59Z'};
- assert.deepEqual(ml.homeSection([midnight],'2026-10-14').map(i=>i.id),[]);
+ const midnight={id:'midnight',kind:'coupon',store:'Mercado Livre',code:'MEIANOITE',published_at:'2026-10-15T02:59:59Z'};
+ assert.deepEqual(ml.homeSection([midnight],'2026-10-14').map(i=>i.id),['midnight']);
  assert.deepEqual(ml.homeSection([midnight],'2026-10-15'),[]);
 });
 test('Home and Shopee tab share the exact daily-coupons affiliate destination',()=>{

@@ -20,9 +20,30 @@
     const m=String(i.title||'').match(/(\d+(?:[.,]\d+)?)\s*%/);return m?Number(m[1].replace(',','.')):null;
   }
   const removed=i=>imported(i)&&discount(i)===50&&/primeira compra|new buyers/i.test((i.category||'')+' '+i.title);
+  function seenTime(i){
+    const raw=(imported(i)?i.first_seen_at:null)||i.published_at||'';
+    const t=Date.parse(raw);return Number.isFinite(t)?t:Infinity;
+  }
+  function dedupeML(items){
+    const winners=new Map(),order=[];
+    for(const i of items){
+      const code=String(i.code||'').trim().toUpperCase();
+      if(!code){order.push(i);continue;}
+      const prev=winners.get(code);
+      if(!prev){winners.set(code,i);order.push(code);continue;}
+      const dt=seenTime(i)-seenTime(prev);
+      if(dt<0||(dt===0&&imported(i)&&!imported(prev)))winners.set(code,i);
+    }
+    return order.map(k=>typeof k==='string'?winners.get(k):k);
+  }
   function section(items,tab,today=day()){
-    return items.filter(i=>i.kind==='coupon'&&i.store==='Mercado Livre'&&imported(i)&&!removed(i)&&
-      (tab==='today'?i.valid_from===today:(tab!=='expires'||i.valid_until===today)));
+    const eligible=dedupeML(items.filter(i=>i.kind==='coupon'&&i.store==='Mercado Livre'&&!removed(i)));
+    return eligible.filter(i=>{
+      if(imported(i))return tab==='today'?i.valid_from===today:(tab!=='expires'||i.valid_until===today);
+      if(tab==='today')return day(i.published_at)===today;
+      if(tab==='expires')return i.valid_until===today;
+      return true;
+    });
   }
   function storeSection(items,store,tab,today=day()){
     if(store==='Mercado Livre')return section(items,tab,today);
@@ -49,4 +70,3 @@
   const api={destination,shopeeDailyDestination,homeSection,day,publicationLabel,imported,telegram,removed,section,storeSection,categoryLabel,order};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DespencouMLCoupons=api;
 })(typeof window!=='undefined'?window:globalThis);
-

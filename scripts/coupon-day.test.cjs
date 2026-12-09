@@ -22,7 +22,10 @@ test('Shopee expires next day while Amazon keeps its existing all-coupons histor
  assert.equal(storeSection([{kind:'coupon',store:'Shopee',published_at:before}],'Shopee','all',day(after)).length,0);
  assert.equal(storeSection([{kind:'coupon',store:'Amazon',published_at:before}],'Amazon','all',day(after)).length,1);
 });
-test('ML Telegram coupons remain excluded before and after midnight',()=>{
- const items=[{kind:'coupon',store:'Mercado Livre',published_at:before}];
- for(const date of [before,after])for(const tab of ['today','all','expires'])assert.equal(storeSection(items,'Mercado Livre',tab,day(date)).length,0);
+test('ML Telegram coupons follow Brasilia day for today tab and stay in all tab',()=>{
+ const items=[{id:'tg-ml',kind:'coupon',store:'Mercado Livre',code:'TGML10',published_at:before}];
+ assert.equal(storeSection(items,'Mercado Livre','today',day(before)).length,1);
+ assert.equal(storeSection(items,'Mercado Livre','today',day(after)).length,0);
+ assert.equal(storeSection(items,'Mercado Livre','all',day(after)).length,1);
+ assert.equal(storeSection(items,'Mercado Livre','expires',day(before)).length,0);
 });

@@ -4,15 +4,16 @@ const template=fs.readFileSync(path.join(__dirname,'../oferta/index.html'),'utf8
 const now=new Date('2026-11-05T15:00:00Z');
 const ml={kind:'coupon',store:'Mercado Livre',id:'ml',source:'ml-coupon-page',title:'15% de desconto · Tecnologia',category:'Tecnologia',code:'TECH15',url:'https://meli.la/cupom',published_at:'2026-11-05T12:00:00Z',valid_from:'2026-11-05',valid_until:'2026-11-05',min_purchase:199,max_discount:50};
 const shopee={...ml,id:'shopee',store:'Shopee',source:undefined,code:'72HPOEVB9O',title:'R$ 20 OFF em R$ 100 - 72HPOEVB9O',url:'https://s.shopee.com.br/resgate',valid_from:undefined,valid_until:undefined};
-test('Coupon pages preserve store rules, expiration and Sao Paulo midnight',()=>{
- const telegram={...ml,id:'ml-telegram',source:undefined};
- const expired={...ml,id:'expired',valid_until:'2026-11-04'};
- const first={...ml,id:'first',discount_type:'percent',discount_value:50,category:'Primeira compra'};
- const unsafe={...ml,id:'unsafe',url:'javascript:alert(1)'};
- const feed=[ml,shopee,telegram,expired,first,unsafe];
- assert.deepEqual(pages.select(feed,'Mercado Livre','all','recent','2026-11-05').map(i=>i.id),['ml']);
+test('Coupon pages preserve store rules, expiration, deduplication and Sao Paulo midnight',()=>{
+ const telegramDup={...ml,id:'ml-telegram-dup',source:undefined,published_at:'2026-11-05T15:00:00Z',valid_from:undefined,valid_until:undefined};
+ const telegramUnique={...ml,id:'ml-telegram-unique',source:undefined,code:'TGML20',title:'20% OFF em TODO O SITE: TGML20',published_at:'2026-11-05T14:00:00Z',valid_from:undefined,valid_until:undefined};
+ const expired={...ml,id:'expired',code:'EXPIRADO',valid_until:'2026-11-04'};
+ const first={...ml,id:'first',code:'PRIMEIRA50',discount_type:'percent',discount_value:50,category:'Primeira compra'};
+ const unsafe={...ml,id:'unsafe',code:'UNSAFE',url:'javascript:alert(1)'};
+ const feed=[ml,shopee,telegramDup,telegramUnique,expired,first,unsafe];
+ assert.deepEqual(new Set(pages.select(feed,'Mercado Livre','all','recent','2026-11-05').map(i=>i.id)),new Set(['ml','ml-telegram-unique']));
  assert.equal(pages.select(feed,'Mercado Livre','expires','recent','2026-11-05').length,1);
- assert.equal(pages.select(feed,'Mercado Livre','all','recent','2026-11-06').length,0);
+ assert.equal(pages.select(feed,'Mercado Livre','today','recent','2026-11-06').length,0);
  for(const tab of ['today','all']){
   assert.equal(pages.select(feed,'Shopee',tab,'recent','2026-11-05').length,1);
   assert.equal(pages.select(feed,'Shopee',tab,'recent','2026-11-06').length,0);

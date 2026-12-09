@@ -100,7 +100,7 @@
       const terms=[];if(Number.isFinite(item.min_purchase)&&item.min_purchase>0)terms.push('Compra mínima: '+money(item.min_purchase));if(Number.isFinite(item.max_discount)&&item.max_discount>0)terms.push('Desconto máximo: '+money(item.max_discount));
       if(/^\d{4}-\d{2}-\d{2}$/.test(item.valid_until||''))terms.push('Válido até '+item.valid_until.split('-').reverse().join('/'));
       body.append(element('small',null,terms.join(' · ')),element('small',null,'Pode esgotar antes da validade. Confira as condições na loja.'));
-    }else body.append(element('small',null,(['Shopee','Amazon'].includes(item.store)?ML.publicationLabel(item.published_at):'Publicado '+age(item.published_at))+(item.store==='Amazon'?'':' · 🔥 Acaba rápido')));
+    }else body.append(element('small',null,(['Mercado Livre','Shopee','Amazon'].includes(item.store)?ML.publicationLabel(item.published_at):'Publicado '+age(item.published_at))+(item.store==='Amazon'?'':' · 🔥 Acaba rápido')));
     const code=element('div','code');
     const codeValue=element('span',null,codeText||(imported?'Sem código · confira na loja':'Cupom no link'));code.append(codeValue);
     const action=element('button','coupon-combined',codeText?'Copiar e ir pra loja':'Ir pra loja');action.type='button';
@@ -142,7 +142,7 @@
     document.querySelector('[data-ml-coupon-tab="expires"]').hidden=!ml;
     const filtered=ML.storeSection(coupons,couponStore,activeTab);
     const shown=ml?ML.order(filtered,mlTab==='all'?mlOrder:'recent'):filtered;
-    const description=activeTab==='today'?(ml?'Lançados hoje':'Lançados hoje e publicados hoje no grupo'):activeTab==='expires'?'Com validade até hoje':'';
+    const description=activeTab==='today'?'Lançados hoje e publicados hoje no grupo':activeTab==='expires'?'Com validade até hoje':'';
     $('#ml-coupon-status').textContent=`${shown.length} cupom(ns)${description?' · '+description:''}`;
     $('#ml-sort-note').hidden=!ml||mlTab!=='all'||mlOrder!=='discount';
     document.querySelectorAll('[data-ml-coupon-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.mlCouponTab===activeTab?'true':'false'));
@@ -202,13 +202,3 @@
   window.addEventListener('focus',refreshCouponDay);
   window.addEventListener('hashchange',route);route();loadPages();loadBlog();loadFeed();loadCouponOffers();setInterval(()=>{if(!document.hidden){loadFeed();loadCouponOffers();}},60000);
 })();
-
-
-
-
-
-
-
-
-
-

@@ -7,7 +7,7 @@
   const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
   const date=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s.split('-').reverse().join('/'):'';
   function valid(items,today=ML.day()){
-    return items.filter(i=>i&&i.kind==='coupon'&&stores.some(([name])=>name===i.store)&&typeof i.title==='string'&&coupons.safeRetailer(i.url)&&Number.isFinite(Date.parse(i.published_at))&&!ML.telegram(i)&&!ML.removed(i)&&(!i.valid_until||i.valid_until>=today)&&(!i.valid_from||i.valid_from<=today));
+    return items.filter(i=>i&&i.kind==='coupon'&&stores.some(([name])=>name===i.store)&&typeof i.title==='string'&&coupons.safeRetailer(i.url)&&Number.isFinite(Date.parse(i.published_at))&&!ML.removed(i)&&(!i.valid_until||i.valid_until>=today)&&(!i.valid_from||i.valid_from<=today));
   }
   function select(items,store,tab='today',order='recent',today=ML.day()){
     const filtered=ML.storeSection(valid(items,today),store,tab,today);
@@ -22,7 +22,7 @@
       if(Number.isFinite(item.min_purchase)&&item.min_purchase>0)terms.push('Compra mínima: '+money(item.min_purchase));
       if(Number.isFinite(item.max_discount)&&item.max_discount>0)terms.push('Desconto máximo: '+money(item.max_discount));
       if(date(item.valid_until))terms.push('Válido até '+date(item.valid_until));
-    }else terms.push(['Shopee','Amazon'].includes(item.store)?ML.publicationLabel(item.published_at,today):'Publicado em '+date(ML.day(item.published_at)));
+    }else terms.push(['Mercado Livre','Shopee','Amazon'].includes(item.store)?ML.publicationLabel(item.published_at,today):'Publicado em '+date(ML.day(item.published_at)));
     const offers=coupon?'/?'+new URLSearchParams({cupom:coupons.normalizeCode(coupon),loja:item.store})+'#ofertas':'';
     return `<article class="cp"><b>${esc(value?.[0]||'Cupom')}</b><div><strong>${esc(item.store)}</strong><p class="coupon-title">${esc(imported?ML.categoryLabel(item):item.title)}</p><small>${esc(terms.join(' · '))}</small>${item.store==='Amazon'?'':`<small>${imported?'Pode esgotar antes da validade. Confira as condições na loja.':'🔥 Acaba rápido'}</small>`}<div class="code"><span class="coupon-value">${esc(coupon||(imported?'Sem código · confira na loja':'Cupom no link'))}</span><a class="coupon-combined" href="${esc(destination)}" rel="sponsored noopener noreferrer"${coupon?` data-coupon-code="${esc(coupon)}"`:''}>${coupon?'Copiar e ir pra loja':'Ir pra loja'}</a></div><small class="coupon-copy-status" role="status"></small>${offers?`<a class="coupon-offers-link" href="${esc(offers)}">Ofertas publicadas com esse cupom</a>`:''}</div></article>`;
   }
