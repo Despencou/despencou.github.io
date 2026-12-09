@@ -11,10 +11,12 @@ const items=[source,old,telegram,telegramFirst,sourceAfterTg,yesterday,first];
 test('Brazilian calendar day is used around midnight',()=>{
  assert.equal(ml.day('2026-10-15T01:00:00Z'),'2026-10-14');assert.equal(ml.day('2026-10-15T04:00:00Z'),'2026-10-15');
 });
-test('Mercado Livre merges site and Telegram coupons with bidirectional first-seen deduplication',()=>{
+test('Mercado Livre merges site and Telegram coupons with bidirectional first-seen deduplication and same-day Telegram expiry',()=>{
  assert.deepEqual(ml.section(items,'today','2026-10-14').map(i=>i.id),['source','tg-first']);
  assert.deepEqual(ml.section(items,'expires','2026-10-14').map(i=>i.id),['old']);
- assert.deepEqual(ml.section(items,'all','2026-10-14').map(i=>i.id),['source','old','tg-first','tg-2']);
+ assert.deepEqual(ml.section(items,'all','2026-10-14').map(i=>i.id),['source','old','tg-first']);
+ // Next day: tg-first expires at midnight, so site's sourceAfterTg (still valid until 2026-10-15) appears in all/expires
+ assert.deepEqual(ml.section(items,'all','2026-10-15').map(i=>i.id),['source','old','source-after-tg']);
 });
 test('The three sort choices use percentage, relevance and maximum discount separately',()=>{
  const cash={...source,id:'cash',discount_type:'reais',discount_value:500,max_discount:500,min_purchase:1000};

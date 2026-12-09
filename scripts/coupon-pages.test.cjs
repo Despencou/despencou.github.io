@@ -13,7 +13,7 @@ test('Coupon pages preserve store rules, expiration, deduplication and Sao Paulo
  const feed=[ml,shopee,telegramDup,telegramUnique,expired,first,unsafe];
  assert.deepEqual(new Set(pages.select(feed,'Mercado Livre','all','recent','2026-11-05').map(i=>i.id)),new Set(['ml','ml-telegram-unique']));
  assert.equal(pages.select(feed,'Mercado Livre','expires','recent','2026-11-05').length,1);
- assert.equal(pages.select(feed,'Mercado Livre','today','recent','2026-11-06').length,0);
+ assert.equal(pages.select(feed,'Mercado Livre','all','recent','2026-11-06').length,0);
  for(const tab of ['today','all']){
   assert.equal(pages.select(feed,'Shopee',tab,'recent','2026-11-05').length,1);
   assert.equal(pages.select(feed,'Shopee',tab,'recent','2026-11-06').length,0);

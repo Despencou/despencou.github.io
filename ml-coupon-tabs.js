@@ -37,12 +37,10 @@
     return order.map(k=>typeof k==='string'?winners.get(k):k);
   }
   function section(items,tab,today=day()){
-    const eligible=dedupeML(items.filter(i=>i.kind==='coupon'&&i.store==='Mercado Livre'&&!removed(i)));
+    const eligible=dedupeML(items.filter(i=>i.kind==='coupon'&&i.store==='Mercado Livre'&&!removed(i)&&(imported(i)||day(i.published_at)===today)));
     return eligible.filter(i=>{
       if(imported(i))return tab==='today'?i.valid_from===today:(tab!=='expires'||i.valid_until===today);
-      if(tab==='today')return day(i.published_at)===today;
-      if(tab==='expires')return i.valid_until===today;
-      return true;
+      return tab!=='expires'||i.valid_until===today;
     });
   }
   function storeSection(items,store,tab,today=day()){

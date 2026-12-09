@@ -22,10 +22,13 @@ test('Shopee expires next day while Amazon keeps its existing all-coupons histor
  assert.equal(storeSection([{kind:'coupon',store:'Shopee',published_at:before}],'Shopee','all',day(after)).length,0);
  assert.equal(storeSection([{kind:'coupon',store:'Amazon',published_at:before}],'Amazon','all',day(after)).length,1);
 });
-test('ML Telegram coupons follow Brasilia day for today tab and stay in all tab',()=>{
- const items=[{id:'tg-ml',kind:'coupon',store:'Mercado Livre',code:'TGML10',published_at:before}];
- assert.equal(storeSection(items,'Mercado Livre','today',day(before)).length,1);
- assert.equal(storeSection(items,'Mercado Livre','today',day(after)).length,0);
- assert.equal(storeSection(items,'Mercado Livre','all',day(after)).length,1);
- assert.equal(storeSection(items,'Mercado Livre','expires',day(before)).length,0);
+test('ML Telegram coupons expire at midnight in Brasilia and allow site version next day',()=>{
+ const tg={id:'tg-ml',kind:'coupon',store:'Mercado Livre',code:'TGML10',published_at:before};
+ const site={id:'site-ml',kind:'coupon',store:'Mercado Livre',source:'ml-coupon-page',code:'TGML10',first_seen_at:'2026-10-15T02:59:59.999Z',published_at:after,valid_from:'2026-10-14',valid_until:'2026-10-20'};
+ assert.equal(storeSection([tg],'Mercado Livre','today',day(before)).length,1);
+ assert.equal(storeSection([tg],'Mercado Livre','all',day(before)).length,1);
+ assert.equal(storeSection([tg],'Mercado Livre','today',day(after)).length,0);
+ assert.equal(storeSection([tg],'Mercado Livre','all',day(after)).length,0);
+ assert.equal(storeSection([tg],'Mercado Livre','expires',day(before)).length,0);
+ assert.deepEqual(storeSection([tg,site],'Mercado Livre','all',day(after)).map(i=>i.id),['site-ml']);
 });
