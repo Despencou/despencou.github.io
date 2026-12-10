@@ -69,12 +69,15 @@ test('Build emits exactly all catalog pages and includes them in sitemap',async(
   assert.equal((await fs.promises.readFile(path.join(out,'ofertas/pagina/3/index.html'),'utf8')).match(/class="btn offer-link"/g).length,3);
  }finally{await fs.promises.rm(root,{recursive:true,force:true});}
 });
-test('Home page groups offers by category and renders category filter chips',()=>{
+test('Home page renders category filter chips, sort order and highlights detection',()=>{
  const cats=require('../offer-categories.js');
  assert.equal(cats.classify({title:'Tênis Adidas Duramo RC2'}),'moda');
  assert.equal(cats.classify({title:'Co\u2060mbo Sam\u2060sung Gal\u2060axy A57 5G'}),'tecnologia');
  assert.equal(cats.classify({title:'Creatina 100% Pura Growth 250g'}),'suplementos');
  assert.equal(cats.classify({title:'Air Fryer Britânia 6,5L'}),'casa');
+ assert.equal(cats.isHighlight({title:'Tênis Nike',description:'MENOR PREÇO NESSE CASUAL DA NIKE\nPor R$ 199'}),true);
+ assert.equal(cats.isHighlight({title:'Tênis Nike',description:'Me\u2060nor Pre\u2060co no lançamento'}),true);
+ assert.equal(cats.isHighlight({title:'Tênis Nike',description:'Promoção relâmpago por R$ 199'}),false);
  const items=[
   {...offer,id:'tg-10',title:'Tênis Nike Revolution'},
   {...offer,id:'tg-11',title:'Creatina Growth 250g'},
@@ -82,10 +85,7 @@ test('Home page groups offers by category and renders category filter chips',()=
  ];
  const map=Object.fromEntries(items.map(i=>[i.id,'/oferta/'+i.id+'/']));
  const html=render(template,{items},map,[post],new Date('2026-11-05T13:00:00Z'),1);
- assert.match(html,/class="grid grouped"/);
- assert.match(html,/data-category-section="moda"/);
- assert.match(html,/data-category-section="tecnologia"/);
- assert.match(html,/data-category-section="suplementos"/);
+ assert.match(html,/data-sort="recent" class="on">Recentes<\/button><button type="button" data-sort="highlights">Destaques<\/button><button type="button" data-sort="category">Por categoria<\/button><button type="button" data-sort="price">Menor preço<\/button>/);
  assert.match(html,/data-category="moda"/);
  assert.match(html,/href="\/ofertas\/moda-e-calcados\/"/);
  assert.match(html,/href="\/ofertas\/suplementos-e-saude\/"/);

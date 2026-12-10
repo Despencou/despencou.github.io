@@ -15,14 +15,13 @@
   let mlTab='today',mlOrder='recent';
   const shopCouponTabs={Shopee:'today',Amazon:'today'};
   let pageMap={},catalogPage=1,pageCategory='';
-  let items = [], store = 'all', category = 'all', couponStore = 'Mercado Livre', order = 'category', limit = 16, loaded = false;
+  let items = [], store = 'all', category = 'all', couponStore = 'Mercado Livre', order = 'recent', limit = 16, loaded = false;
   try{
     const initial=JSON.parse(document.getElementById('home-initial-data')?.textContent||'null');
     if(initial&&Array.isArray(initial.items)){
       items=initial.items;pageMap=initial.pageMap||{};
       catalogPage=Number.isSafeInteger(initial.page)&&initial.page>0?initial.page:1;
-      if(typeof initial.category==='string'&&initial.category){pageCategory=initial.category;category=initial.category;order='recent';}
-      else if(catalogPage>1)order='recent';
+      if(typeof initial.category==='string'&&initial.category){pageCategory=initial.category;category=initial.category;}
     }
   }catch{}
   const $ = s => document.querySelector(s);
@@ -103,7 +102,8 @@
     const source=couponFilter?archiveItems:items;
     const storeFiltered=source.filter(i=>i.kind==='offer' && (!couponFilter||DespencouCoupons.matchesCoupon(i,couponCode,offerCouponStore)) && (store==='all'||i.store===store) && normalize(i.title+' '+i.description).includes(query));
     renderCategoryChips(storeFiltered);
-    const filtered=category==='all'||!Categories?storeFiltered:storeFiltered.filter(i=>Categories.classify(i)===category);
+    const catFiltered=category==='all'||!Categories?storeFiltered:storeFiltered.filter(i=>Categories.classify(i)===category);
+    const filtered=order==='highlights'&&Categories?catFiltered.filter(i=>Categories.isHighlight(i)):catFiltered;
     filtered.sort(order==='price' ? (a,b)=>a.price-b.price : (a,b)=>new Date(b.published_at)-new Date(a.published_at));
     if(loaded&&!couponFilter&&!pageCategory&&catalogPage>pagination.count(filtered.length))resetCatalogPage();
     const grid=$('#g1');grid.replaceChildren();
@@ -148,14 +148,14 @@
     }else{
       const offset=(catalogPage-1)*pagination.size;
       filtered.slice(offset,offset+limit).forEach((i,n)=>{grid.append(offerCard(i));if(n===3)grid.append(groupCard());});
-      if((couponFilter?archiveLoaded:loaded)&&!filtered.length)grid.append(element('p','empty',couponFilter?'Nenhuma oferta publicada com esse cupom foi encontrada nesta busca.':'Nenhuma oferta encontrada. Experimente outra busca, loja ou categoria.'));
+      if((couponFilter?archiveLoaded:loaded)&&!filtered.length)grid.append(element('p','empty',couponFilter?'Nenhuma oferta publicada com esse cupom foi encontrada nesta busca.':order==='highlights'?'Nenhuma oferta marcada como MENOR PREÇO encontrada agora. Confira a aba Recentes ou outra loja.':'Nenhuma oferta encontrada. Experimente outra busca, loja ou categoria.'));
       $('#load-more').hidden=filtered.length<=offset+limit;
     }
     window.loadOfferCardCommunity?.(grid);
     const nav=$('#catalog-pagination');nav.hidden=couponFilter||!!pageCategory||store!=='all'||category!=='all'||(order!=='recent'&&order!=='category')||!!query;
     nav.innerHTML=nav.hidden?'':pagination.render(filtered.length,catalogPage,limit);
     if(couponFilter)$('#feed-status').textContent=archiveLoaded?`${filtered.length} oferta(s) publicada(s) com esse cupom · Publicações antigas podem estar encerradas. Confira preço, estoque e validade na loja.`:archiveError?'Não foi possível consultar o histórico. Tente novamente em instantes.':'Buscando ofertas publicadas com esse cupom…';
-    else if(loaded)$('#feed-status').textContent=`${filtered.length} oferta(s) recente(s)${category!=='all'&&Categories?' em '+Categories.label(category):''} · Preços e estoque podem mudar; confirme na loja.`;
+    else if(loaded)$('#feed-status').textContent=`${filtered.length} oferta(s) ${order==='highlights'?'em destaque (menor preço)':'recente(s)'}${category!=='all'&&Categories?' em '+Categories.label(category):''} · Preços e estoque podem mudar; confirme na loja.`;
   }
   function couponCard(item) {
     const card=element('article','cp');

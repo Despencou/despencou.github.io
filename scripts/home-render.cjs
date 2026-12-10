@@ -51,25 +51,22 @@ function render(template,feed,map,posts,now=new Date(),page=1){
  const all=offers(feed);
  if(!Number.isSafeInteger(page)||page<1||page>pagination.count(all.length))throw Error('Invalid catalog page');
  const offset=(page-1)*pagination.size,initial=all.slice(offset,offset+pagination.size);
- const grouped=page===1&&initial.length>0;
- const cards=grouped?groupedCards(initial,all,map,now):initial.map((item,n)=>card(item,map,now)+(n===3?group:'')).join('');
+ const cards=initial.map((item,n)=>card(item,map,now)+(n===3?group:'')).join('');
  const articles=posts.filter(p=>/^\/blog\/[a-z0-9-]+\/$/.test(p.url||''));
- let html=template.replace('<div class="grid" id="g1"></div>',()=>`<div class="grid${grouped?' grouped':''}" id="g1">${cards||'<p class="empty">Nenhuma oferta disponível agora. Acompanhe o grupo para receber as próximas.</p>'}</div>`)
+ let html=template.replace('<div class="grid" id="g1"></div>',()=>`<div class="grid" id="g1">${cards||'<p class="empty">Nenhuma oferta disponível agora. Acompanhe o grupo para receber as próximas.</p>'}</div>`)
   .replace('<div class="categories" id="category-filters" aria-label="Filtrar por categoria"><button type="button" class="chip on" data-category="all">Todas</button></div>',()=>`<div class="categories" id="category-filters" aria-label="Filtrar por categoria">${categoryChips(all,'all')}</div>`)
   .replace('Carregando ofertas do Telegram…',()=>`Ofertas registradas na última atualização · Preços e estoque podem mudar; confirme na loja.`)
   .replace(/(<div class="blog" id="home-blog">)[\s\S]*?(<\/div>\s*<\/div>\s*<\/main>)/,()=>`<div class="blog" id="home-blog">${blogCards(articles)}</div></div></main>`)
   .replace(/<div class="blog" id="blog-list">[\s\S]*?<\/div><\/section>/,()=>`<div class="blog" id="blog-list">${blogCards(articles)}</div></section>`)
   .replace('Em breve, dicas para escolher produtos e aproveitar descontos.','Dicas para escolher produtos e aproveitar descontos.')
   .replace('href="#blog">Ver blog','href="/blog/">Ver blog')
-  .replace('./app.js?v=cupons-relevantes-20261104','./app.js?v=categorias-url-20261209')
+  .replace('./app.js?v=cupons-relevantes-20261104','./app.js?v=destaques-20261210')
   .replace('<nav id="catalog-pagination" class="catalog-pagination" aria-label="Páginas de ofertas"></nav>',()=>`<nav id="catalog-pagination" class="catalog-pagination" aria-label="Páginas de ofertas">${pagination.render(all.length,page)}</nav>`);
  const seed=JSON.stringify({items:initial,page,total:all.length,pageMap:Object.fromEntries(initial.filter(i=>map[i.id]).map(i=>[i.id,map[i.id]]))}).replace(/</g,'\\u003c');
  html=html.replace('<script src="./coupon-parser.js',()=>`<script id="home-initial-data" type="application/json">${seed}</script><script src="./coupon-parser.js`);
  if(page>1){
   html=html.replace(/<title>.*?<\/title>/,()=>`<title>Ofertas — Página ${page} | Despencou</title>`)
    .replace('<link rel="canonical" href="https://despencou.com/">',()=>`<link rel="canonical" href="https://despencou.com${pagination.url(page)}">`)
-   .replace('data-sort="category" class="on"','data-sort="category"')
-   .replace('data-sort="recent"','data-sort="recent" class="on"')
    .replace(/(src|href)="\.\//g,'$1="/')
    .replace(/href="#(ofertas|blog)"/g,'href="/#$1"');
  }
@@ -107,9 +104,8 @@ function renderCategory(template,feed,map,posts,categoryId,now=new Date()){
   .replace(/<div class="blog" id="blog-list">[\s\S]*?<\/div><\/section>/,()=>`<div class="blog" id="blog-list">${blogCards(articles)}</div></section>`)
   .replace('Em breve, dicas para escolher produtos e aproveitar descontos.','Dicas para escolher produtos e aproveitar descontos.')
   .replace('href="#blog">Ver blog','href="/blog/">Ver blog')
-  .replace('./app.js?v=cupons-relevantes-20261104','./app.js?v=categorias-url-20261209')
-  .replace('<button type="button" data-sort="category" class="on">Por categoria</button>','')
-  .replace('data-sort="recent"','data-sort="recent" class="on"')
+  .replace('./app.js?v=cupons-relevantes-20261104','./app.js?v=destaques-20261210')
+  .replace('<button type="button" data-sort="category">Por categoria</button>','')
   .replace(/(src|href)="\.\//g,'$1="/')
   .replace(/href="#(ofertas|blog)"/g,'href="/#$1"');
  const seed=JSON.stringify({items:initial,page:1,total:catOffers.length,category:cat.id,pageMap:Object.fromEntries(initial.filter(i=>map[i.id]).map(i=>[i.id,map[i.id]]))}).replace(/</g,'\\u003c');

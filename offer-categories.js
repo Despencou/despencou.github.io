@@ -81,6 +81,10 @@
  function label(id){return (BY_ID[id]||BY_ID.outros).label;}
  function icon(id){return (BY_ID[id]||BY_ID.outros).icon;}
  function url(id){return (BY_ID[id]&&BY_ID[id].url)||'';}
+ function isHighlight(item){
+  const text=normalize(typeof item==='string'?item:`${item&&item.description||''} ${item&&item.title||''}`);
+  return /\bmenor\s+preco\b/.test(text);
+ }
  function group(items){
   const buckets=new Map(LIST.map(c=>[c.id,[]]));
   for(const item of items){
@@ -89,6 +93,6 @@
   }
   return LIST.map(c=>({...c,items:buckets.get(c.id)})).filter(c=>c.items.length>0);
  }
- const api={list:LIST,indexable:INDEXABLE,byId,classify,label,icon,url,group,normalize};
+ const api={list:LIST,indexable:INDEXABLE,byId,classify,label,icon,url,isHighlight,group,normalize};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DespencouCategories=api;
 })(typeof window!=='undefined'?window:globalThis);
