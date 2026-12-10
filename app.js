@@ -314,5 +314,9 @@
   window.addEventListener('focus',refreshCouponDay);
   const initialQuery=(params.get('q')||'').trim();
   if(initialQuery&&$('#product-search'))$('#product-search').value=initialQuery;
+  if(!couponFilter&&offerCouponStore){
+    store=offerCouponStore;
+    document.querySelectorAll('[data-store]').forEach(x=>x.classList.toggle('on',x.dataset.store===store));
+  }
   window.addEventListener('hashchange',route);route();loadPages();loadBlog();loadFeed();loadCouponOffers();setInterval(()=>{if(!document.hidden){loadFeed();loadCouponOffers();}},60000);
 })();
