@@ -9,7 +9,6 @@
   ];
   const storeIcons=Object.fromEntries(stores.map(([name,,icon])=>[name,icon]));
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
   const date=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s.split('-').reverse().join('/'):'';
   function storeIcon(name,size=18){
@@ -19,7 +18,7 @@
   function valid(items,today=ML.day()){
     return items.filter(i=>i&&i.kind==='coupon'&&stores.some(([name])=>name===i.store)&&typeof i.title==='string'&&coupons.safeRetailer(i.url)&&Number.isFinite(Date.parse(i.published_at))&&!ML.removed(i)&&(!i.valid_until||i.valid_until>=today)&&(!i.valid_from||i.valid_from<=today));
   }
-  function select(items,store,tab='today',order='recent',today=ML.day()){
+  function select(items,store,tab='today',order='relevant',today=ML.day()){
     const filtered=ML.storeSection(valid(items,today),store,tab,today);
     return ML.order(filtered,store==='Mercado Livre'&&tab==='all'?order:'recent');
   }
@@ -33,13 +32,6 @@
       if(stripped)title=stripped;
     }
     return title;
-  }
-  function matchesQuery(item,query){
-    if(!query)return true;
-    const q=norm(query).trim();
-    if(!q)return true;
-    const haystack=norm([item.store,item.title,item.category,code(item),item.min_purchase,item.max_discount].filter(Boolean).join(' '));
-    return haystack.includes(q);
   }
   function card(item,today=ML.day()){
     const imported=ML.imported(item),value=item.title.match(/\d+\s*%|R\$\s*[\d.,]+/),coupon=code(item);
@@ -68,13 +60,10 @@
     return `<nav class="coupon-store-links" aria-label="Cupons por loja">${allChip}${storeChips}</nav>`;
   }
   function group(){return '<aside class="coupon-group-callout"><div><strong>Receba os cupons na hora no nosso grupo</strong><p>Entre grátis e acompanhe os novos cupons assim que forem publicados.</p></div><div class="cta"><a class="btn wa" href="https://entrar.despencou.com/zaphome" target="_blank" rel="noopener noreferrer">Entrar no WhatsApp</a><a class="btn tg" href="https://t.me/despencou" target="_blank" rel="noopener noreferrer">Entrar no Telegram</a></div></aside>';}
-  function preview(items,today,query=''){
-    const q=String(query||'').trim();
-    const sections=stores.map(([store,slug])=>{
+  function preview(items,today){
+    return stores.map(([store,slug])=>{
       const all=select(items,store,'all','recent',today);
-      const matched=q?all.filter(i=>matchesQuery(i,q)):all;
-      if(q&&!matched.length)return '';
-      const shown=q?matched:matched.slice(0,3);
+      const shown=all.slice(0,3);
       const countText=all.length?` <span class="coupon-section-count">(${all.length})</span>`:'';
       const emptyCta=all.length===0
         ?`<p class="coupon-empty">Nenhum cupom com código ativo no momento. Muitas ofertas da ${store} aplicam desconto direto na página do produto.</p>`
@@ -82,29 +71,24 @@
       const footerLink=all.length>0
         ?`<p><a class="coupon-inline" href="/cupons/${slug}/#todos-os-cupons"><span aria-hidden="true">🎟️</span> Ver todos os ${all.length} cupons ${store==='Mercado Livre'?'do':'da'} ${store} disponíveis →</a></p>`
         :`<p><a class="coupon-inline" href="/?loja=${encodeURIComponent(store)}#catalog-start"><span aria-hidden="true">🛍️</span> Ver ofertas da ${store} em promoção hoje →</a></p>`;
-      return `<section class="coupon-preview"><h2><a href="/cupons/${slug}/#todos-os-cupons">${storeIcon(store,24)}Cupons ${store} disponíveis${countText}</a></h2>${store==='Shopee'&&!q?`<div class="coupon-highlights">${dailyHighlight()}</div>`:''}<div class="cps">${shown.length?shown.map(item=>card(item,today)).join(''):emptyCta}</div>${q?'':footerLink}</section>`;
-    }).filter(Boolean).join('');
-    if(q&&!sections)return `<div class="coupon-empty-search"><p class="coupon-empty">Nenhum cupom encontrado para "${esc(q)}".</p><button type="button" class="btn ghost coupon-clear-search">Limpar busca</button></div>`;
-    return sections;
+      return `<section class="coupon-preview"><h2><a href="/cupons/${slug}/#todos-os-cupons">${storeIcon(store,24)}Cupons ${store} disponíveis${countText}</a></h2>${store==='Shopee'?`<div class="coupon-highlights">${dailyHighlight()}</div>`:''}<div class="cps">${shown.length?shown.map(item=>card(item,today)).join(''):emptyCta}</div>${footerLink}</section>`;
+    }).join('');
   }
-  function listing(items,store,tab='today',order='recent',today=ML.day(),query=''){
-    const base=select(items,store,tab,order,today);
-    const q=String(query||'').trim();
-    const shown=q?base.filter(i=>matchesQuery(i,q)):base;
-    const empty=q
-      ?`<div class="coupon-empty-search"><p class="coupon-empty">Nenhum cupom encontrado para "${esc(q)}" nesta aba.</p><button type="button" class="btn ghost coupon-clear-search">Limpar busca</button></div>`
-      :'<p class="coupon-empty">Nenhum cupom disponível nesta aba agora. Acompanhe o grupo para receber os próximos.</p>';
-    return {count:shown.length,total:base.length,html:shown.length?shown.map(item=>card(item,today)).join(''):empty};
+  function listing(items,store,tab='today',order='relevant',today=ML.day()){
+    const shown=select(items,store,tab,order,today);
+    const empty='<p class="coupon-empty">Nenhum cupom disponível nesta aba agora. Acompanhe o grupo para receber os próximos.</p>';
+    return {count:shown.length,html:shown.length?shown.map(item=>card(item,today)).join(''):empty};
   }
-  function panels(items,store,tab='today',order='recent',today=ML.day(),query=''){
-    return (store==='Mercado Livre'?['today','expires','all']:['today','all']).map(t=>`<section id="coupon-panel-${t}" class="cps" aria-label="${t==='today'?'Saiu hoje':t==='expires'?'Esgota hoje':'Todos os cupons'}"${t!==tab?' hidden':''}>${listing(items,store,t,order,today,t===tab?query:'').html}</section>`).join('');
+  function panels(items,store,tab='today',order='relevant',today=ML.day()){
+    return (store==='Mercado Livre'?['today','expires','all']:['today','all']).map(t=>`<section id="coupon-panel-${t}" class="cps" aria-label="${t==='today'?'Saiu hoje':t==='expires'?'Esgota hoje':'Todos os cupons'}"${t!==tab?' hidden':''}>${listing(items,store,t,order,today).html}</section>`).join('');
   }
-  const api={stores,esc,valid,select,code,card,highlights,nav,group,preview,listing,panels,matchesQuery};
+  const api={stores,esc,valid,select,code,card,highlights,nav,group,preview,listing,panels};
   if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
   root.DespencouCouponPages=api;
   const page=document.querySelector('[data-coupon-page]');if(!page)return;
   const requestedTab=()=>location.hash==='#todos-os-cupons'?'all':location.hash==='#esgota-hoje'?'expires':'today';
-  let items=[],tab=requestedTab(),order='recent',query='',stamp='',day=ML.day();
+  const sortSelect=document.getElementById('coupon-page-sort');
+  let items=[],tab=requestedTab(),order=sortSelect?.value||'relevant',stamp='',day=ML.day();
   const store=page.dataset.couponPage;
   try{const seed=JSON.parse(document.getElementById('coupon-page-data').textContent);items=seed.items;stamp=seed.updated_at||'';}catch{}
   async function copyToClipboard(text){
@@ -129,13 +113,13 @@
     const navEl=page.querySelector('.coupon-store-links');
     if(navEl)navEl.outerHTML=nav(store,items,day);
     if(store){
-      const result=listing(items,store,tab,order,day,query);
-      document.getElementById('coupon-page-list').innerHTML=panels(items,store,tab,order,day,query);
-      document.getElementById('coupon-page-count').textContent=result.count+' cupom(ns)'+(query?` encontrados para "${query}"`:tab==='today'?' · Lançados hoje e publicados hoje no grupo':tab==='expires'?' · Com validade até hoje':'');
+      const result=listing(items,store,tab,order,day);
+      document.getElementById('coupon-page-list').innerHTML=panels(items,store,tab,order,day);
+      document.getElementById('coupon-page-count').textContent=result.count+' cupom(ns)'+(tab==='today'?' · Lançados hoje e publicados hoje no grupo':tab==='expires'?' · Com validade até hoje':'');
       updateTabCounts();
       document.getElementById('coupon-page-order').hidden=store!=='Mercado Livre'||tab!=='all';
       document.getElementById('coupon-sort-note').hidden=store!=='Mercado Livre'||tab!=='all'||order!=='discount';
-    }else document.getElementById('coupon-page-preview').innerHTML=preview(items,day,query);
+    }else document.getElementById('coupon-page-preview').innerHTML=preview(items,day);
     const update=document.getElementById('coupon-page-updated');
     if(Number.isFinite(Date.parse(stamp))){update.textContent='Dados atualizados em '+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}).format(new Date(stamp))+' (Brasília). Validade sujeita às regras da loja.';}
   }
@@ -145,12 +129,8 @@
   }
   document.querySelectorAll('[data-coupon-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.couponTab;history.replaceState(null,'',tab==='all'?'#todos-os-cupons':tab==='expires'?'#esgota-hoje':'#saiu-hoje');render();}));
   window.addEventListener('hashchange',()=>{tab=requestedTab();render();});
-  document.getElementById('coupon-page-sort')?.addEventListener('change',e=>{order=e.target.value;render();});
-  const searchInput=document.getElementById('coupon-page-search');
-  searchInput?.addEventListener('input',()=>{query=searchInput.value.trim();render();});
+  sortSelect?.addEventListener('change',e=>{order=e.target.value;render();});
   page.addEventListener('click',async e=>{
-    const clearBtn=e.target.closest('.coupon-clear-search');
-    if(clearBtn){query='';if(searchInput)searchInput.value='';render();searchInput?.focus();return;}
     const copyOnly=e.target.closest('[data-copy-only]');
     if(copyOnly){
       const couponVal=copyOnly.dataset.copyOnly;

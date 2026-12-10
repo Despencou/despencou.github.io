@@ -78,21 +78,26 @@ test('Coupon hub shows available coupons beyond today while preserving expiratio
  assert.doesNotMatch(pages.card(amazon,'2026-11-05'),/Acaba rápido/);
  assert.match(pages.card(shopee,'2026-11-05'),/Acaba rápido/);
 });
-test('Coupon pages include store counts, icons, search input, copy-only button, new-tab CTA and empty-store offers link',()=>{
- const feed={items:[ml,shopee,{...ml,id:'older',code:'ANTERIOR',valid_from:'2026-11-04'}],updated_at:now.toISOString()};
+test('Coupon pages include store counts, icons, copy-only button, new-tab CTA, empty-store offers link and ML relevant default',()=>{
+ const genericNewer={...ml,id:'generic-newer',code:'GENERICO',category:'Produtos Selecionados',title:'10% de desconto · Produtos Selecionados',valid_from:'2026-11-05',published_at:'2026-11-05T14:00:00Z'};
+ const relevantOlder={...ml,id:'relevant-older',code:'ANTERIOR',category:'Tecnologia',valid_from:'2026-11-04',published_at:'2026-11-04T12:00:00Z'};
+ const feed={items:[genericNewer,shopee,relevantOlder],updated_at:now.toISOString()};
  const hub=renderer.render(template,feed,'',now).html;
  assert.match(hub,/Todas<span class="coupon-badge">\(3\)<\/span>/);
  assert.match(hub,/\/mercadolivre\.png/);assert.match(hub,/\/shopee\.png/);assert.match(hub,/\/amazon\.png/);
- assert.match(hub,/id="coupon-page-search"/);
+ assert.doesNotMatch(hub,/id="coupon-page-search"/);
  assert.match(hub,/Ver todos os 2 cupons do Mercado Livre disponíveis/);
  assert.match(hub,/Ver ofertas da Amazon em promoção hoje/);
  assert.match(hub,/href="\/\?loja=Amazon#catalog-start"/);
- assert.match(hub,/data-copy-only="TECH15"/);
+ assert.match(hub,/data-copy-only="GENERICO"/);
  assert.match(hub,/class="coupon-combined"[^>]*target="_blank"/);
  assert.match(hub,/<a href="\/blog\/" data-tab="blog">Blog<\/a>/);
  const mlPage=renderer.render(template,feed,'Mercado Livre',now).html;
+ assert.doesNotMatch(mlPage,/id="coupon-page-search"/);
+ assert.match(mlPage,/<select id="coupon-page-sort"><option value="relevant" selected>Mais relevantes<\/option>/);
  assert.match(mlPage,/SAIU HOJE \(1\)/);
  assert.match(mlPage,/ESGOTA HOJE \(2\)/);
  assert.match(mlPage,/TODOS OS CUPONS \(2\)/);
+ assert.deepEqual(pages.select(feed.items,'Mercado Livre','all',undefined,'2026-11-05').map(i=>i.id),['relevant-older','generic-newer']);
  assert.doesNotMatch(pages.card(shopee,'2026-11-05'),/<p class="coupon-title">[^<]*72HPOEVB9O<\/p>/);
 });
