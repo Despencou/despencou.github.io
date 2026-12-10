@@ -38,15 +38,30 @@
   }
   function offerCard(item) {
     const card=element('article','p');
-    const photo=element('div','img');
+    const detailsUrl = pageMap[item.id] === '/oferta/'+item.id+'/' ? pageMap[item.id] : '/oferta/?id='+encodeURIComponent(item.id);
+    const photo=element('a','img');
+    photo.href=detailsUrl;photo.tabIndex=-1;photo.setAttribute('aria-hidden','true');
     if (item.image && /^\/site-images\/tg-\d+\.jpg$/.test(item.image)) {
       const img=element('img');img.src=API+item.image;img.alt=item.title;img.loading='lazy';img.addEventListener('error',()=>{img.remove();photo.prepend(element('span',null,'🛍️'));});photo.append(img);
     } else photo.append(element('span',null,'🛍️'));
     if(item.discount>0&&item.discount<100)photo.append(element('span','off',`-${item.discount}%`));
-    photo.append(element('span','st',item.store));card.append(photo,element('h3',null,item.title));
+    photo.append(element('span','st',item.store));
+    card.append(photo);
+    const parsedCoupon=window.DespencouCoupons?.parse(item);
+    const isHighlight=!!(Categories&&Categories.isHighlight(item));
+    if(isHighlight||(parsedCoupon&&parsedCoupon.hasCoupon)){
+      const badges=element('div','offer-badges');
+      if(isHighlight)badges.append(element('span','offer-badge badge-highlight','🔥 Menor preço histórico'));
+      if(parsedCoupon&&parsedCoupon.hasCoupon)badges.append(element('span','offer-badge badge-coupon',parsedCoupon.codes.length?'🎟️ Cupom: '+parsedCoupon.codes[0]:'🎟️ Com cupom'));
+      card.append(badges);
+    }
+    const h3=element('h3');
+    const titleLink=element('a','offer-title-link',item.title);
+    titleLink.href=detailsUrl;
+    h3.append(titleLink);
+    card.append(h3);
     const prices=element('div');prices.append(element('span','old',item.old_price?money(item.old_price):''),element('div','pr',money(item.price)));card.append(prices);
     const payment=window.DespencouPayments?.label(item);if(payment)prices.append(element('div','t',payment));
-    const detailsUrl = pageMap[item.id] === '/oferta/'+item.id+'/' ? pageMap[item.id] : '/oferta/?id='+encodeURIComponent(item.id);
     const offerLink = element('a','btn offer-link','Ver oferta');
     offerLink.href = detailsUrl;
     card.append(offerLink);
@@ -139,7 +154,7 @@
         g.items.slice(0,PER_CATEGORY).forEach(item=>{
           subgrid.append(offerCard(item));
           rendered++;
-          if(!ctaPlaced&&rendered===4){subgrid.append(groupCard());ctaPlaced=true;}
+          if(!ctaPlaced&&rendered===8){subgrid.append(groupCard());ctaPlaced=true;}
         });
         section.append(header,subgrid);
         grid.append(section);
@@ -147,15 +162,42 @@
       $('#load-more').hidden=true;
     }else{
       const offset=(catalogPage-1)*pagination.size;
-      filtered.slice(offset,offset+limit).forEach((i,n)=>{grid.append(offerCard(i));if(n===3)grid.append(groupCard());});
-      if((couponFilter?archiveLoaded:loaded)&&!filtered.length)grid.append(element('p','empty',couponFilter?'Nenhuma oferta publicada com esse cupom foi encontrada nesta busca.':order==='highlights'?'Nenhuma oferta marcada como MENOR PREÇO encontrada agora. Confira a aba Recentes ou outra loja.':'Nenhuma oferta encontrada. Experimente outra busca, loja ou categoria.'));
+      const visible=filtered.slice(offset,offset+limit);
+      const ctaAt=visible.length>=8?7:3;
+      visible.forEach((i,n)=>{grid.append(offerCard(i));if(n===ctaAt)grid.append(groupCard());});
+      if((couponFilter?archiveLoaded:loaded)&&!filtered.length){
+        const rawQuery=$('#product-search').value.trim();
+        const box=element('div','empty-state');
+        box.append(element('p',null,couponFilter?'Nenhuma oferta publicada com esse cupom foi encontrada nesta busca.':order==='highlights'?'Nenhuma oferta marcada como MENOR PREÇO encontrada agora. Confira a aba Recentes ou outra loja.':'Nenhuma oferta encontrada com os filtros atuais.'));
+        const actions=element('div','empty-actions');
+        if(pageCategory&&rawQuery){
+          const globalSearch=element('a','btn ghost empty-action',`Buscar "${rawQuery}" em todas as ofertas`);
+          globalSearch.href='/?'+new URLSearchParams({q:rawQuery})+'#catalog-start';
+          actions.append(globalSearch);
+        }
+        const hasFilters=store!=='all'||(!pageCategory&&category!=='all')||order==='highlights'||!!rawQuery;
+        if(!couponFilter&&hasFilters){
+          const resetBtn=element('button','btn ghost empty-action','Limpar filtros');
+          resetBtn.type='button';
+          resetBtn.addEventListener('click',()=>{
+            store='all';if(!pageCategory)category='all';order='recent';$('#product-search').value='';
+            resetCatalogPage();
+            document.querySelectorAll('[data-store]').forEach(x=>x.classList.toggle('on',x.dataset.store==='all'));
+            document.querySelectorAll('[data-sort]').forEach(x=>x.classList.toggle('on',x.dataset.sort==='recent'));
+            renderOffers();
+          });
+          actions.append(resetBtn);
+        }
+        if(actions.childElementCount)box.append(actions);
+        grid.append(box);
+      }
       $('#load-more').hidden=filtered.length<=offset+limit;
     }
     window.loadOfferCardCommunity?.(grid);
     const nav=$('#catalog-pagination');nav.hidden=couponFilter||!!pageCategory||store!=='all'||category!=='all'||(order!=='recent'&&order!=='category')||!!query;
     nav.innerHTML=nav.hidden?'':pagination.render(filtered.length,catalogPage,limit);
     if(couponFilter)$('#feed-status').textContent=archiveLoaded?`${filtered.length} oferta(s) publicada(s) com esse cupom · Publicações antigas podem estar encerradas. Confira preço, estoque e validade na loja.`:archiveError?'Não foi possível consultar o histórico. Tente novamente em instantes.':'Buscando ofertas publicadas com esse cupom…';
-    else if(loaded)$('#feed-status').textContent=`${filtered.length} oferta(s) ${order==='highlights'?'em destaque (menor preço)':'recente(s)'}${category!=='all'&&Categories?' em '+Categories.label(category):''} · Preços e estoque podem mudar; confirme na loja.`;
+    else if(loaded)$('#feed-status').textContent=`${filtered.length} oferta(s) ${order==='highlights'?'em destaque (menor preço histórico)':'recente(s)'}${category!=='all'&&Categories?' em '+Categories.label(category):''} · Preços e estoque podem mudar na loja.`;
   }
   function couponCard(item) {
     const card=element('article','cp');
@@ -270,5 +312,7 @@
   setInterval(refreshCouponDay,1000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCouponDay();});
   window.addEventListener('focus',refreshCouponDay);
+  const initialQuery=(params.get('q')||'').trim();
+  if(initialQuery&&$('#product-search'))$('#product-search').value=initialQuery;
   window.addEventListener('hashchange',route);route();loadPages();loadBlog();loadFeed();loadCouponOffers();setInterval(()=>{if(!document.hidden){loadFeed();loadCouponOffers();}},60000);
 })();

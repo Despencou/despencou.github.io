@@ -122,3 +122,24 @@ test('Build emits indexable static category pages with SEO metadata and includes
   assert.deepEqual(data.items.map(i=>i.id),['tg-11']);
  }finally{await fs.promises.rm(root,{recursive:true,force:true});}
 });
+test('Home cards have clickable photo/title, highlight/coupon badges, SSR coupons and CTA after 8th item',()=>{
+ const items=Array.from({length:10},(_,i)=>({
+  ...offer,
+  id:'tg-'+(i+1),
+  title:'Produto '+(i+1),
+  description:i===0?'MENOR PREÇO NESSE PRODUTO\nUse o cupom: MELI10':'Por R$ 19,90'
+ }));
+ const map=Object.fromEntries(items.map(i=>[i.id,'/oferta/'+i.id+'/']));
+ const html=render(template,{items},map,[post],new Date('2026-11-05T13:00:00Z'),1);
+ assert.match(html,/<a class="img" href="\/oferta\/tg-1\/"/);
+ assert.match(html,/<a class="offer-title-link" href="\/oferta\/tg-1\/">Produto 1<\/a>/);
+ assert.match(html,/🔥 Menor preço histórico/);
+ assert.match(html,/🎟️ Cupom: MELI10/);
+ assert.match(html,/<div class="cps" id="home-coupons">[\s\S]*home-shopee-daily/);
+ assert.match(html,/<a class="logo header-brand" href="\/"/);
+ assert.match(html,/<a href="\/blog\/" data-tab="blog">Blog<\/a>/);
+ const eighthAt=html.indexOf('Produto 8</a>');
+ const ctaAt=html.indexOf('class="feedcta"');
+ const ninthAt=html.indexOf('Produto 9</a>');
+ assert.ok(eighthAt>0&&ctaAt>eighthAt&&ninthAt>ctaAt);
+});
