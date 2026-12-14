@@ -111,6 +111,18 @@
     Categories.list.filter(c=>c.indexable||counts[c.id]>0).forEach(c=>{
       bar.append(makeChip(c.id,`${c.icon} ${c.label}`,counts[c.id]||0,c.indexable?c.url:''));
     });
+    updateCategoryCarousel();
+  }
+  function updateCategoryCarousel(){
+    const bar=$('#category-filters'),wrap=bar?.closest('.categories-wrap');
+    if(!bar||!wrap)return;
+    const maxScroll=Math.max(0,bar.scrollWidth-bar.clientWidth);
+    const hasPrev=bar.scrollLeft>4,hasNext=maxScroll-bar.scrollLeft>4;
+    wrap.classList.toggle('has-prev',hasPrev);
+    wrap.classList.toggle('has-next',hasNext);
+    const prev=wrap.querySelector('.cat-prev'),next=wrap.querySelector('.cat-next');
+    if(prev)prev.hidden=!hasPrev;
+    if(next)next.hidden=!hasNext;
   }
   function renderOffers() {
     const query=normalize($('#product-search').value);
@@ -280,6 +292,18 @@
   document.querySelectorAll('[data-store]').forEach(b=>b.addEventListener('click',()=>{store=b.dataset.store;resetCatalogPage();document.querySelectorAll('[data-store]').forEach(x=>x.classList.toggle('on',x===b));renderOffers();}));
   document.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{order=b.dataset.sort;if(order==='category')category='all';resetCatalogPage();document.querySelectorAll('[data-sort]').forEach(x=>x.classList.toggle('on',x===b));renderOffers();}));
   $('#category-filters')?.addEventListener('click',e=>{const b=e.target.closest('button[data-category]');if(!b)return;category=b.dataset.category;resetCatalogPage();renderOffers();});
+  {
+    const bar=$('#category-filters'),wrap=bar?.closest('.categories-wrap');
+    if(bar&&wrap){
+      const step=()=>Math.max(220,Math.round(bar.clientWidth*0.65));
+      wrap.querySelector('.cat-prev')?.addEventListener('click',()=>bar.scrollBy({left:-step(),behavior:'smooth'}));
+      wrap.querySelector('.cat-next')?.addEventListener('click',()=>bar.scrollBy({left:step(),behavior:'smooth'}));
+      bar.addEventListener('scroll',updateCategoryCarousel,{passive:true});
+      bar.addEventListener('wheel',e=>{if(bar.scrollWidth<=bar.clientWidth)return;if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();bar.scrollLeft+=e.deltaY;}},{passive:false});
+      addEventListener('resize',updateCategoryCarousel,{passive:true});
+      updateCategoryCarousel();
+    }
+  }
   $('#g1')?.addEventListener('click',e=>{const b=e.target.closest('[data-see-category]');if(!b)return;category=b.dataset.seeCategory;resetCatalogPage();renderOffers();$('#catalog-start')?.scrollIntoView({behavior:'smooth',block:'start'});});
   document.querySelectorAll('[data-coupon-store]').forEach(b=>b.addEventListener('click',()=>{couponStore=b.dataset.couponStore;document.querySelectorAll('[data-coupon-store]').forEach(x=>x.classList.toggle('on',x===b));renderCoupons();}));
   document.querySelectorAll('[data-ml-coupon-tab]').forEach(b=>b.addEventListener('click',()=>{if(couponStore==='Mercado Livre')mlTab=b.dataset.mlCouponTab;else shopCouponTabs[couponStore]=b.dataset.mlCouponTab;renderCoupons();}));
