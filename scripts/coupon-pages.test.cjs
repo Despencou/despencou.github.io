@@ -76,7 +76,7 @@ test('Coupon hub shows available coupons beyond today while preserving expiratio
  assert.doesNotMatch(html,/EXPIRADO|FUTURO|SHOPEEANTIGO|de hoje<\/a>/);
  assert.match(html,/href="\/cupons\/mercado-livre\/#todos-os-cupons"/);
  assert.doesNotMatch(pages.card(amazon,'2026-11-05'),/Acaba rápido/);
- assert.match(pages.card(shopee,'2026-11-05'),/Acaba rápido/);
+ assert.doesNotMatch(pages.card(shopee,'2026-11-05'),/Acaba rápido/);
 });
 test('Coupon pages include store counts, clean headings without store logos or card store name, single combined CTA, and ML relevant default',()=>{
  const genericNewer={...ml,id:'generic-newer',code:'GENERICO',category:'Produtos Selecionados',title:'10% de desconto · Produtos Selecionados',valid_from:'2026-11-05',published_at:'2026-11-05T14:00:00Z'};

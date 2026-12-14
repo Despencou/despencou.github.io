@@ -45,7 +45,7 @@
     const offers=coupon?'/?'+new URLSearchParams({cupom:coupons.normalizeCode(coupon),loja:item.store})+'#ofertas':'';
     const termsHtml=pills.length?`<div class="coupon-terms">${pills.map(t=>`<span class="coupon-term">${esc(t)}</span>`).join('')}</div>`:'';
     const codeRow=`<span class="coupon-value">${esc(coupon||(imported?'Sem código · confira na loja':'Cupom no link'))}</span>`;
-    return `<article class="cp"><b>${esc(value?.[0]||'Cupom')}</b><div><p class="coupon-title">${esc(cleanTitle(item,coupon))}</p>${termsHtml}${item.store==='Amazon'?'':`<small>${imported?'Pode esgotar antes da validade. Confira as condições na loja.':'🔥 Acaba rápido'}</small>`}<div class="code">${codeRow}<a class="coupon-combined" href="${esc(destination)}" target="_blank" rel="sponsored noopener noreferrer"${coupon?` data-coupon-code="${esc(coupon)}"`:''}>${coupon?'Copiar e ir pra loja':'Ir pra loja'}</a></div><small class="coupon-copy-status" role="status"></small>${offers?`<a class="coupon-offers-link" href="${esc(offers)}">Ver ofertas com esse cupom →</a>`:''}</div></article>`;
+    return `<article class="cp"><b>${esc(value?.[0]||'Cupom')}</b><div><p class="coupon-title">${esc(cleanTitle(item,coupon))}</p>${termsHtml}${imported?'<small>Pode esgotar antes da validade. Confira as condições na loja.</small>':''}<div class="code">${codeRow}<a class="coupon-combined" href="${esc(destination)}" target="_blank" rel="sponsored noopener noreferrer"${coupon?` data-coupon-code="${esc(coupon)}"`:''}>${coupon?'Copiar e ir pra loja':'Ir pra loja'}</a></div><small class="coupon-copy-status" role="status"></small>${offers?`<a class="coupon-offers-link" href="${esc(offers)}">Ver ofertas com esse cupom →</a>`:''}</div></article>`;
   }
   function dailyHighlight(){return `<a href="${esc(ML.shopeeDailyDestination)}" target="_blank" rel="sponsored noopener noreferrer"><strong>Confira os cupons do dia na Shopee</strong><span>Conferir cupons →</span></a>`;}
   function highlights(){return `<div class="coupon-highlights">${dailyHighlight()}<a href="https://s.shopee.com.br/50ZpuvznP6" target="_blank" rel="sponsored noopener noreferrer"><strong>CUPOM DE TECNOLOGIA</strong><span>Ver cupom de tecnologia →</span></a><a href="https://s.shopee.com.br/3VlGPvA29x" target="_blank" rel="sponsored noopener noreferrer"><strong>OFERTAS RELÂMPAGO NA SHOPEE</strong><span>Ver ofertas relâmpago →</span></a></div>`;}
@@ -80,7 +80,12 @@
   function panels(items,store,tab='today',order='relevant',today=ML.day()){
     return (store==='Mercado Livre'?['today','expires','all']:['today','all']).map(t=>`<section id="coupon-panel-${t}" class="cps" aria-label="${t==='today'?'Saiu hoje':t==='expires'?'Esgota hoje':'Todos os cupons'}"${t!==tab?' hidden':''}>${listing(items,store,t,order,today).html}</section>`).join('');
   }
-  const api={stores,esc,valid,select,code,card,highlights,nav,group,preview,listing,panels};
+  function updatedLabel(value,today=ML.day()){
+    const d=new Date(value);if(!Number.isFinite(d.getTime()))return '';
+    const dDay=ML.day(d),hour=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
+    return (dDay===today?'Atualizado hoje':'Atualizado em '+dDay.split('-').reverse().join('/'))+' às '+hour+', horário de Brasília. Validade sujeita às regras da loja.';
+  }
+  const api={stores,esc,valid,select,code,card,highlights,nav,group,preview,listing,panels,updatedLabel};
   if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
   root.DespencouCouponPages=api;
   const page=document.querySelector('[data-coupon-page]');if(!page)return;
@@ -119,7 +124,7 @@
       document.getElementById('coupon-sort-note').hidden=store!=='Mercado Livre'||tab!=='all'||order!=='discount';
     }else document.getElementById('coupon-page-preview').innerHTML=preview(items,day);
     const update=document.getElementById('coupon-page-updated');
-    if(Number.isFinite(Date.parse(stamp))){update.textContent='Dados atualizados em '+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}).format(new Date(stamp))+' (Brasília). Validade sujeita às regras da loja.';}
+    if(Number.isFinite(Date.parse(stamp))){update.textContent=updatedLabel(stamp,day);}
   }
   async function refresh(){
     try{const r=await fetch('https://midia.despencou.com/site-feed',{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();const feed=await r.json();if(!Array.isArray(feed.items))throw Error();items=valid(feed.items);stamp=feed.updated_at||'';render();document.getElementById('coupon-page-feedback').textContent='';}
