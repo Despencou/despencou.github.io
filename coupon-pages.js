@@ -45,7 +45,7 @@
     const offers=coupon?'/?'+new URLSearchParams({cupom:coupons.normalizeCode(coupon),loja:item.store})+'#ofertas':'';
     const termsHtml=pills.length?`<div class="coupon-terms">${pills.map(t=>`<span class="coupon-term">${esc(t)}</span>`).join('')}</div>`:'';
     const codeRow=`<span class="coupon-value">${esc(coupon||(imported?'Sem código · confira na loja':'Cupom no link'))}</span>`;
-    return `<article class="cp"><b>${esc(value?.[0]||'Cupom')}</b><div><strong class="coupon-store-label">${storeIcon(item.store,16)}${esc(item.store)}</strong><p class="coupon-title">${esc(cleanTitle(item,coupon))}</p>${termsHtml}${item.store==='Amazon'?'':`<small>${imported?'Pode esgotar antes da validade. Confira as condições na loja.':'🔥 Acaba rápido'}</small>`}<div class="code">${codeRow}<a class="coupon-combined" href="${esc(destination)}" target="_blank" rel="sponsored noopener noreferrer"${coupon?` data-coupon-code="${esc(coupon)}"`:''}>${coupon?'Copiar e ir pra loja':'Ir pra loja'}</a></div><small class="coupon-copy-status" role="status"></small>${offers?`<a class="coupon-offers-link" href="${esc(offers)}">Ver ofertas com esse cupom →</a>`:''}</div></article>`;
+    return `<article class="cp"><b>${esc(value?.[0]||'Cupom')}</b><div><p class="coupon-title">${esc(cleanTitle(item,coupon))}</p>${termsHtml}${item.store==='Amazon'?'':`<small>${imported?'Pode esgotar antes da validade. Confira as condições na loja.':'🔥 Acaba rápido'}</small>`}<div class="code">${codeRow}<a class="coupon-combined" href="${esc(destination)}" target="_blank" rel="sponsored noopener noreferrer"${coupon?` data-coupon-code="${esc(coupon)}"`:''}>${coupon?'Copiar e ir pra loja':'Ir pra loja'}</a></div><small class="coupon-copy-status" role="status"></small>${offers?`<a class="coupon-offers-link" href="${esc(offers)}">Ver ofertas com esse cupom →</a>`:''}</div></article>`;
   }
   function dailyHighlight(){return `<a href="${esc(ML.shopeeDailyDestination)}" target="_blank" rel="sponsored noopener noreferrer"><strong>Confira os cupons do dia na Shopee</strong><span>Conferir cupons →</span></a>`;}
   function highlights(){return `<div class="coupon-highlights">${dailyHighlight()}<a href="https://s.shopee.com.br/50ZpuvznP6" target="_blank" rel="sponsored noopener noreferrer"><strong>CUPOM DE TECNOLOGIA</strong><span>Ver cupom de tecnologia →</span></a><a href="https://s.shopee.com.br/3VlGPvA29x" target="_blank" rel="sponsored noopener noreferrer"><strong>OFERTAS RELÂMPAGO NA SHOPEE</strong><span>Ver ofertas relâmpago →</span></a></div>`;}
@@ -54,7 +54,7 @@
     const total=Object.values(counts).reduce((a,b)=>a+b,0);
     const hasCounts=Array.isArray(items)&&items.length>0;
     const allChip=`<a class="chip${!store?' on':''}" href="/cupons/"${!store?' aria-current="page"':''}>Todas${hasCounts?`<span class="coupon-badge">(${total})</span>`:''}</a>`;
-    const storeChips=stores.map(([name,slug])=>`<a class="chip${name===store?' on':''}" href="/cupons/${slug}/"${name===store?' aria-current="page"':''}>${storeIcon(name,16)}${name}${hasCounts?`<span class="coupon-badge">(${counts[name]})</span>`:''}</a>`).join('');
+    const storeChips=stores.map(([name,slug])=>`<a class="chip${name===store?' on':''}" href="/cupons/${slug}/"${name===store?' aria-current="page"':''}>${name}${hasCounts?`<span class="coupon-badge">(${counts[name]})</span>`:''}</a>`).join('');
     return `<nav class="coupon-store-links" aria-label="Cupons por loja">${allChip}${storeChips}</nav>`;
   }
   function group(){return '<aside class="coupon-group-callout"><div><strong>Receba os cupons na hora no nosso grupo</strong><p>Entre grátis e acompanhe os novos cupons assim que forem publicados.</p></div><div class="cta"><a class="btn wa" href="https://entrar.despencou.com/zaphome" target="_blank" rel="noopener noreferrer">Entrar no WhatsApp</a><a class="btn tg" href="https://t.me/despencou" target="_blank" rel="noopener noreferrer">Entrar no Telegram</a></div></aside>';}
@@ -69,7 +69,7 @@
       const footerLink=all.length>0
         ?`<p><a class="coupon-inline" href="/cupons/${slug}/#todos-os-cupons"><span aria-hidden="true">🎟️</span> Ver todos os ${all.length} cupons ${store==='Mercado Livre'?'do':'da'} ${store} disponíveis →</a></p>`
         :`<p><a class="coupon-inline" href="/?loja=${encodeURIComponent(store)}#catalog-start"><span aria-hidden="true">🛍️</span> Ver ofertas da ${store} em promoção hoje →</a></p>`;
-      return `<section class="coupon-preview"><h2><a href="/cupons/${slug}/#todos-os-cupons">${storeIcon(store,24)}Cupons ${store} disponíveis${countText}</a></h2>${store==='Shopee'?`<div class="coupon-highlights">${dailyHighlight()}</div>`:''}<div class="cps">${shown.length?shown.map(item=>card(item,today)).join(''):emptyCta}</div>${footerLink}</section>`;
+      return `<section class="coupon-preview"><h2><a href="/cupons/${slug}/#todos-os-cupons">Cupons ${store}${countText}</a></h2>${store==='Shopee'?`<div class="coupon-highlights">${dailyHighlight()}</div>`:''}<div class="cps">${shown.length?shown.map(item=>card(item,today)).join(''):emptyCta}</div>${footerLink}</section>`;
     }).join('');
   }
   function listing(items,store,tab='today',order='relevant',today=ML.day()){

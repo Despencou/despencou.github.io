@@ -71,20 +71,20 @@ test('Coupon hub shows available coupons beyond today while preserving expiratio
  const amazon={...shopee,id:'amazon-old',store:'Amazon',title:'15% em Nivea',url:'https://amzn.to/cupom',code:'AMAZON15',published_at:'2026-11-04T15:00:00Z'};
  const oldShopee={...shopee,id:'shopee-old',code:'SHOPEEANTIGO',published_at:'2026-11-04T15:00:00Z'};
  const html=pages.preview([olderML,expired,future,amazon,oldShopee],'2026-11-05');
- assert.match(html,/Cupons Mercado Livre disponíveis/);assert.match(html,/Cupons Amazon disponíveis/);
+ assert.match(html,/Cupons Mercado Livre/);assert.match(html,/Cupons Amazon/);assert.doesNotMatch(html,/Cupons Mercado Livre disponíveis/);
  assert.match(html,/AINDAATIVO/);assert.match(html,/AMAZON15/);assert.match(html,/Publicado em 04\/11\/2026 às 12:00/);
  assert.doesNotMatch(html,/EXPIRADO|FUTURO|SHOPEEANTIGO|de hoje<\/a>/);
  assert.match(html,/href="\/cupons\/mercado-livre\/#todos-os-cupons"/);
  assert.doesNotMatch(pages.card(amazon,'2026-11-05'),/Acaba rápido/);
  assert.match(pages.card(shopee,'2026-11-05'),/Acaba rápido/);
 });
-test('Coupon pages include store counts, icons, single combined CTA, empty-store offers link and ML relevant default',()=>{
+test('Coupon pages include store counts, clean headings without store logos or card store name, single combined CTA, and ML relevant default',()=>{
  const genericNewer={...ml,id:'generic-newer',code:'GENERICO',category:'Produtos Selecionados',title:'10% de desconto · Produtos Selecionados',valid_from:'2026-11-05',published_at:'2026-11-05T14:00:00Z'};
  const relevantOlder={...ml,id:'relevant-older',code:'ANTERIOR',category:'Tecnologia',valid_from:'2026-11-04',published_at:'2026-11-04T12:00:00Z'};
  const feed={items:[genericNewer,shopee,relevantOlder],updated_at:now.toISOString()};
  const hub=renderer.render(template,feed,'',now).html;
  assert.match(hub,/Todas<span class="coupon-badge">\(3\)<\/span>/);
- assert.match(hub,/\/mercadolivre\.png/);assert.match(hub,/\/shopee\.png/);assert.match(hub,/\/amazon\.png/);
+ assert.doesNotMatch(hub,/class="store-icon"/);assert.doesNotMatch(hub,/class="coupon-store-label"/);
  assert.doesNotMatch(hub,/id="coupon-page-search"/);
  assert.match(hub,/Ver todos os 2 cupons do Mercado Livre disponíveis/);
  assert.match(hub,/Ver ofertas da Amazon em promoção hoje/);
