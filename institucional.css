@@ -47,7 +47,9 @@ h1,h2,h3,.logo{font-family:"Baloo 2","DM Sans",system-ui,sans-serif;line-height:
 .pr{font:800 22px "Baloo 2",sans-serif;color:var(--red)}
 .p .btn{background:var(--ink);color:var(--bg);justify-content:center;padding:8px}
 .t{font-size:12px;color:var(--mut)}
-.feedcta{grid-column:span 2;background:var(--ink);color:var(--bg);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.feedcta{grid-column:span 2;background:#17120f;color:#f5efe6;border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .feedcta{background:#241e16;border-color:#4a3d29}}
+:root[data-theme="dark"] .feedcta{background:#241e16;border-color:#4a3d29}
 .feedcta h3{font-size:24px;color:var(--yel)}
 .sec{padding:8px 22px 22px}
 .sec h2{font-size:24px;margin:14px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
