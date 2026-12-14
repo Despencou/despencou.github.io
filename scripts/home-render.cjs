@@ -45,7 +45,7 @@ function homeCouponsHtml(feed,now){
  const today=mlCoupons.day(now);
  const list=mlCoupons.homeSection(Array.isArray(feed.items)?feed.items:[],today).filter(i=>coupons.safeRetailer(i.url));
  const shopeeCard=`<article class="cp home-shopee-daily"><b>Cupons</b><div><strong>Shopee</strong><p class="coupon-title">Confira os cupons do dia na Shopee</p><small>Resgate os cupons disponíveis diretamente na Shopee.</small><div class="code"><a class="coupon-daily-link" href="${esc(mlCoupons.shopeeDailyDestination)}" target="_blank" rel="sponsored noopener noreferrer">Conferir cupons do dia</a></div></div></article>`;
- return list.map(i=>homeCouponCard(i,today)).join('')+shopeeCard;
+ return shopeeCard+list.map(i=>homeCouponCard(i,today)).join('');
 }
 function blogCards(posts){return posts.map(p=>`<article class="post">${/^\/assets\/blog\/[a-z0-9/-]+\.(?:webp|png|svg)$/.test(p.image||'')?`<a class="blog-thumb" href="${esc(p.url)}" aria-label="${esc(p.title)}"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" decoding="async"></a>`:''}<div class="b"><h3><a href="${esc(p.url)}">${esc(p.title)}</a></h3><p class="t">${esc(p.description)}</p></div></article>`).join('');}
 function offers(feed){return feed.items.filter(i=>i.kind==='offer'&&/^tg-\d+$/.test(i.id||'')&&typeof i.title==='string'&&coupons.safeRetailer(i.url)&&Number.isFinite(i.price)&&i.price>0&&Number.isFinite(Date.parse(i.published_at))).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));}
