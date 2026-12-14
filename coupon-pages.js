@@ -37,13 +37,14 @@
     const imported=ML.imported(item),value=item.title.match(/\d+\s*%|R\$\s*[\d.,]+/),coupon=code(item);
     const destination=item.store==='Mercado Livre'?ML.destination:item.url;
     const pills=[];
+    let metaLine='';
     if(imported){
       if(Number.isFinite(item.min_purchase)&&item.min_purchase>0)pills.push('Compra mínima: '+money(item.min_purchase));
       if(Number.isFinite(item.max_discount)&&item.max_discount>0)pills.push('Desconto máximo: '+money(item.max_discount));
       if(date(item.valid_until))pills.push('Válido até '+date(item.valid_until));
-    }else pills.push(['Mercado Livre','Shopee','Amazon'].includes(item.store)?ML.publicationLabel(item.published_at,today):'Publicado em '+date(ML.day(item.published_at)));
+    }else metaLine=['Mercado Livre','Shopee','Amazon'].includes(item.store)?ML.publicationLabel(item.published_at,today):'Publicado em '+date(ML.day(item.published_at));
     const offers=coupon?'/?'+new URLSearchParams({cupom:coupons.normalizeCode(coupon),loja:item.store})+'#ofertas':'';
-    const termsHtml=pills.length?`<div class="coupon-terms">${pills.map(t=>`<span class="coupon-term">${esc(t)}</span>`).join('')}</div>`:'';
+    const termsHtml=pills.length?`<div class="coupon-terms">${pills.map(t=>`<span class="coupon-term">${esc(t)}</span>`).join('')}</div>`:(metaLine?`<small class="coupon-meta">${esc(metaLine)}</small>`:'');
     const codeRow=`<span class="coupon-value">${esc(coupon||(imported?'Sem código · confira na loja':'Cupom no link'))}</span>`;
     return `<article class="cp"><b>${esc(value?.[0]||'Cupom')}</b><div><p class="coupon-title">${esc(cleanTitle(item,coupon))}</p>${termsHtml}${imported?'<small>Pode esgotar antes da validade. Confira as condições na loja.</small>':''}<div class="code">${codeRow}<a class="coupon-combined" href="${esc(destination)}" target="_blank" rel="sponsored noopener noreferrer"${coupon?` data-coupon-code="${esc(coupon)}"`:''}>${coupon?'Copiar e ir pra loja':'Ir pra loja'}</a></div><small class="coupon-copy-status" role="status"></small>${offers?`<a class="coupon-offers-link" href="${esc(offers)}">Ver ofertas com esse cupom →</a>`:''}</div></article>`;
   }
