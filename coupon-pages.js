@@ -44,9 +44,7 @@
     }else pills.push(['Mercado Livre','Shopee','Amazon'].includes(item.store)?ML.publicationLabel(item.published_at,today):'Publicado em '+date(ML.day(item.published_at)));
     const offers=coupon?'/?'+new URLSearchParams({cupom:coupons.normalizeCode(coupon),loja:item.store})+'#ofertas':'';
     const termsHtml=pills.length?`<div class="coupon-terms">${pills.map(t=>`<span class="coupon-term">${esc(t)}</span>`).join('')}</div>`:'';
-    const codeRow=coupon
-      ?`<div class="coupon-code-row"><span class="coupon-value">${esc(coupon)}</span><button type="button" class="coupon-copy-only" data-copy-only="${esc(coupon)}" aria-label="Copiar código ${esc(coupon)}">📋 Copiar</button></div>`
-      :`<span class="coupon-value">${esc(imported?'Sem código · confira na loja':'Cupom no link')}</span>`;
+    const codeRow=`<span class="coupon-value">${esc(coupon||(imported?'Sem código · confira na loja':'Cupom no link'))}</span>`;
     return `<article class="cp"><b>${esc(value?.[0]||'Cupom')}</b><div><strong class="coupon-store-label">${storeIcon(item.store,16)}${esc(item.store)}</strong><p class="coupon-title">${esc(cleanTitle(item,coupon))}</p>${termsHtml}${item.store==='Amazon'?'':`<small>${imported?'Pode esgotar antes da validade. Confira as condições na loja.':'🔥 Acaba rápido'}</small>`}<div class="code">${codeRow}<a class="coupon-combined" href="${esc(destination)}" target="_blank" rel="sponsored noopener noreferrer"${coupon?` data-coupon-code="${esc(coupon)}"`:''}>${coupon?'Copiar e ir pra loja':'Ir pra loja'}</a></div><small class="coupon-copy-status" role="status"></small>${offers?`<a class="coupon-offers-link" href="${esc(offers)}">Ver ofertas com esse cupom →</a>`:''}</div></article>`;
   }
   function dailyHighlight(){return `<a href="${esc(ML.shopeeDailyDestination)}" target="_blank" rel="sponsored noopener noreferrer"><strong>Confira os cupons do dia na Shopee</strong><span>Conferir cupons →</span></a>`;}
@@ -131,22 +129,6 @@
   window.addEventListener('hashchange',()=>{tab=requestedTab();render();});
   sortSelect?.addEventListener('change',e=>{order=e.target.value;render();});
   page.addEventListener('click',async e=>{
-    const copyOnly=e.target.closest('[data-copy-only]');
-    if(copyOnly){
-      const couponVal=copyOnly.dataset.copyOnly;
-      const cardEl=copyOnly.closest('.cp');
-      const statusEl=cardEl?.querySelector('.coupon-copy-status');
-      const ok=await copyToClipboard(couponVal);
-      if(ok){
-        copyOnly.textContent='✓ Copiado!';copyOnly.classList.add('copied');
-        if(statusEl)statusEl.textContent=`Código ${couponVal} copiado! Cole no carrinho da loja.`;
-        setTimeout(()=>{copyOnly.textContent='📋 Copiar';copyOnly.classList.remove('copied');},2500);
-      }else if(statusEl){
-        cardEl.querySelector('.coupon-value').style.userSelect='all';
-        statusEl.textContent='Selecione e copie o código acima.';
-      }
-      return;
-    }
     const action=e.target.closest('[data-coupon-code]');if(!action||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return;
     e.preventDefault();if(action.dataset.busy)return;action.dataset.busy='true';
     const couponVal=action.dataset.couponCode;
@@ -156,12 +138,13 @@
     if(copied||action.dataset.manual==='true'){
       if(copied){
         const prev=action.textContent;
-        action.textContent='✓ Copiado! Abrindo loja…';
-        if(statusEl)statusEl.textContent=`Código ${couponVal} copiado!`;
-        setTimeout(()=>{action.textContent=prev;delete action.dataset.busy;},2500);
+        action.classList.add('copied');
+        action.textContent='✓ Código copiado. Abrindo a loja...';
+        if(statusEl)statusEl.textContent='';
+        setTimeout(()=>{action.classList.remove('copied');action.textContent=prev;delete action.dataset.busy;},3000);
       }else delete action.dataset.busy;
       const opened=window.open(action.href,'_blank','noopener,noreferrer');
-      if(!opened)location.assign(action.href);
+      if(!opened)setTimeout(()=>location.assign(action.href),600);
       return;
     }
     cardEl.querySelector('.coupon-value').style.userSelect='all';

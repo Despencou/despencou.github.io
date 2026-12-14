@@ -78,7 +78,7 @@ test('Coupon hub shows available coupons beyond today while preserving expiratio
  assert.doesNotMatch(pages.card(amazon,'2026-11-05'),/Acaba rápido/);
  assert.match(pages.card(shopee,'2026-11-05'),/Acaba rápido/);
 });
-test('Coupon pages include store counts, icons, copy-only button, new-tab CTA, empty-store offers link and ML relevant default',()=>{
+test('Coupon pages include store counts, icons, single combined CTA, empty-store offers link and ML relevant default',()=>{
  const genericNewer={...ml,id:'generic-newer',code:'GENERICO',category:'Produtos Selecionados',title:'10% de desconto · Produtos Selecionados',valid_from:'2026-11-05',published_at:'2026-11-05T14:00:00Z'};
  const relevantOlder={...ml,id:'relevant-older',code:'ANTERIOR',category:'Tecnologia',valid_from:'2026-11-04',published_at:'2026-11-04T12:00:00Z'};
  const feed={items:[genericNewer,shopee,relevantOlder],updated_at:now.toISOString()};
@@ -89,7 +89,7 @@ test('Coupon pages include store counts, icons, copy-only button, new-tab CTA, e
  assert.match(hub,/Ver todos os 2 cupons do Mercado Livre disponíveis/);
  assert.match(hub,/Ver ofertas da Amazon em promoção hoje/);
  assert.match(hub,/href="\/\?loja=Amazon#catalog-start"/);
- assert.match(hub,/data-copy-only="GENERICO"/);
+ assert.doesNotMatch(hub,/data-copy-only=/);
  assert.match(hub,/class="coupon-combined"[^>]*target="_blank"/);
  assert.match(hub,/<a href="\/blog\/" data-tab="blog">Blog<\/a>/);
  const mlPage=renderer.render(template,feed,'Mercado Livre',now).html;
