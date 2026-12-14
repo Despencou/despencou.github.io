@@ -75,7 +75,7 @@
 }
 .profile-notifications .offer-profile-menu a { justify-content: flex-start; font-size: 13px; }
 .offer-profile-menu a.unread-reply { border-left: 4px solid var(--red); }
-.profile-page { max-width: 1100px; margin: auto; padding: 24px 16px; color: var(--ink); }
+.profile-page { max-width: 1440px; margin: auto; padding: 24px 16px; color: var(--ink); }
 #my-profile { display: grid; grid-template-columns: minmax(230px, 300px) minmax(0, 1fr); gap: 16px; align-items: start; }
 .profile-identity,.profile-activities { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; overflow-wrap: anywhere; }
 .profile-identity .profile-avatar { width: 64px; height: 64px; font-size: 32px; }
