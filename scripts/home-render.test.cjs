@@ -85,7 +85,7 @@ test('Home page renders category filter chips, sort order and highlights detecti
  ];
  const map=Object.fromEntries(items.map(i=>[i.id,'/oferta/'+i.id+'/']));
  const html=render(template,{items},map,[post],new Date('2026-11-05T13:00:00Z'),1);
- assert.match(html,/data-sort="recent" class="on">Recentes<\/button><button type="button" data-sort="highlights">Destaques<\/button><button type="button" data-sort="category">Por categoria<\/button><button type="button" data-sort="price">Menor preço<\/button>/);
+ assert.match(html,/data-sort="recent" class="on">Recentes<\/button><button type="button" data-sort="highlights">Destaques<\/button><button type="button" data-sort="price">Menor preço<\/button>/);
  assert.match(html,/data-category="moda"/);
  assert.match(html,/href="\/ofertas\/moda-e-calcados\/"/);
  assert.match(html,/href="\/ofertas\/suplementos-e-saude\/"/);
