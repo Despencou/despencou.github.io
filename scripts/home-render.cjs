@@ -77,6 +77,9 @@ function render(template,feed,map,posts,now=new Date(),page=1){
   .replace('href="#blog">Ver blog','href="/blog/">Ver blog')
   .replace('./app.js?v=cupons-relevantes-20261104','./app.js?v=ux-20261210')
   .replace('<nav id="catalog-pagination" class="catalog-pagination" aria-label="Páginas de ofertas"></nav>',()=>`<nav id="catalog-pagination" class="catalog-pagination" aria-label="Páginas de ofertas">${pagination.render(all.length,page)}</nav>`);
+ const ogUrl=BASE+(page>1?pagination.url(page):'/');
+ const ogHead=`<meta property="og:type" content="website"><meta property="og:site_name" content="Despencou"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Despencou – Ofertas, cupons e dicas"><meta property="og:description" content="As melhores promoções da Shopee, Mercado Livre e Amazon, verificadas todos os dias. Grupo 100% gratuito."><meta property="og:url" content="${ogUrl}"><meta property="og:image" content="${BASE}/mascote.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta name="twitter:card" content="summary">`;
+ html=html.replace('</head>',()=>ogHead+'</head>');
  const seed=JSON.stringify({items:initial,page,total:all.length,pageMap:Object.fromEntries(initial.filter(i=>map[i.id]).map(i=>[i.id,map[i.id]]))}).replace(/</g,'\\u003c');
  html=html.replace('<script src="./coupon-parser.js',()=>`<script id="home-initial-data" type="application/json">${seed}</script><script src="./coupon-parser.js`);
  if(page>1){
