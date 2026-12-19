@@ -1,225 +1,6 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Despencou – Ofertas, cupons e dicas</title><meta name="description" content="Ofertas da Shopee, Mercado Livre e Amazon, cupons e dicas do Despencou."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://midia.despencou.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap"><style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#17120f;--mut:#6b625b;--line:#e6e1d8;--red:#e11d2e;--yel:#ffc928;--wa:#1faa59;--tg:#2a9fd8;--soft:#fff4cf;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15120f;--card:#201b17;--ink:#f5efe6;--mut:#a89e92;--line:#342e28;--soft:#3a3010}}
-:root[data-theme="dark"]{--bg:#15120f;--card:#201b17;--ink:#f5efe6;--mut:#a89e92;--line:#342e28;--soft:#3a3010}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "DM Sans",system-ui,sans-serif}
-h1,h2,h3,.logo{font-family:"Baloo 2","DM Sans",system-ui,sans-serif;line-height:1.05;margin:0}
-.wrap{max-width:1440px;margin:0 auto;padding:20px 16px 60px}
-.intro{margin-bottom:22px}.intro h1{font-size:30px}.intro p{color:var(--mut);max-width:62ch;margin:6px 0 0}
-.label{font-weight:700;margin:34px 0 10px;font-size:15px;color:var(--mut)}
-.frame{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.scroll{overflow-x:auto}
-.site{min-width:880px}
-/* header */
-.top{display:flex;align-items:center;gap:22px;padding:12px 22px;border-bottom:1px solid var(--line)}
-.logo{font-size:26px;font-weight:800;color:var(--red)}.logo i{font-style:normal;background:var(--yel);color:var(--ink);padding:0 6px;border-radius:6px;margin-left:2px}
-.nav{display:flex;gap:6px;flex:1}
-.nav a{padding:7px 14px;border-radius:99px;font-weight:700;color:var(--ink);text-decoration:none}
-.nav a.on{background:var(--ink);color:var(--bg)}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;font:700 15px "DM Sans",sans-serif;padding:10px 18px;cursor:pointer;text-decoration:none;color:#fff}
-.btn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.wa{background:var(--wa)}.tg{background:var(--tg)}.big{padding:14px 26px;font-size:17px}
-.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-/* hero */
-.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;padding:30px 34px;background:var(--soft)}
-.hero h2{font-size:44px;font-weight:800}
-.hero h2 span{position:relative;white-space:nowrap}
-.hero h2 svg{position:absolute;left:-10px;top:-8px;width:calc(100% + 20px);height:calc(100% + 16px);pointer-events:none}
-.hero p{margin:12px 0 18px;color:var(--mut);max-width:44ch}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.proof{margin-top:10px;font-size:13px;color:var(--mut)}
-.mascot{justify-self:center;width:190px;height:190px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-size:84px;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--red)}
-.stores{display:flex;gap:8px;padding:16px 22px 4px;flex-wrap:wrap;align-items:center}
-.chip{padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:var(--card)}
-.chip.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.sort{display:flex;gap:18px;padding:8px 22px 0;border-bottom:1px solid var(--line);font-weight:700}
-.sort span{padding:8px 0;color:var(--mut)}.sort .on{color:var(--ink);border-bottom:3px solid var(--red)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 22px}
-.p{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
-.img{aspect-ratio:1;background:var(--bg);border-radius:8px;display:grid;place-items:center;font-size:44px;position:relative}
-.off{position:absolute;top:6px;left:6px;background:var(--red);color:#fff;font:800 13px "Baloo 2",sans-serif;padding:1px 8px;border-radius:99px}
-.st{position:absolute;bottom:6px;right:6px;font-size:11px;font-weight:700;background:var(--card);border:1px solid var(--line);padding:0 7px;border-radius:99px}
-.p h3{font:700 14px/1.3 "DM Sans",sans-serif}
-.old{font-size:12px;color:var(--mut);text-decoration:line-through}
-.pr{font:800 22px "Baloo 2",sans-serif;color:var(--red)}
-.p .btn{background:var(--ink);color:var(--bg);justify-content:center;padding:8px}
-.t{font-size:12px;color:var(--mut)}
-.feedcta{grid-column:span 2;background:#17120f;color:#f5efe6;border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .feedcta{background:#241e16;border-color:#4a3d29}}
-:root[data-theme="dark"] .feedcta{background:#241e16;border-color:#4a3d29}
-.feedcta h3{font-size:24px;color:var(--yel)}
-.sec{padding:8px 22px 22px}
-.sec h2{font-size:24px;margin:14px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
-.sec h2 a{font:700 14px "DM Sans",sans-serif;color:var(--red)}
-.cps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.cp{display:flex;border:2px dashed var(--ink);border-radius:12px;background:var(--card);overflow:hidden}
-.cp b{background:var(--yel);color:#17120f;padding:12px;font:800 22px "Baloo 2",sans-serif;display:grid;place-items:center;min-width:76px;text-align:center;line-height:1}
-.cp div{padding:10px 12px;flex:1}.cp small{color:var(--mut);display:block}
-.code{display:flex;justify-content:space-between;align-items:center;margin-top:6px;background:var(--bg);border-radius:8px;padding:4px 4px 4px 10px;font-weight:700}
-.code em{font-style:normal;background:var(--ink);color:var(--bg);padding:3px 10px;border-radius:6px;font-size:12px}
-.blog{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.post{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
-.post .img{border-radius:0;aspect-ratio:16/9;font-size:34px}
-.post div.b{padding:10px 12px}.post h3{font:700 15px/1.3 "DM Sans",sans-serif}
-.foot{background:var(--ink);color:var(--bg);padding:18px 22px;font-size:12px;display:flex;justify-content:space-between;gap:20px}
-.foot span{opacity:.75;max-width:60ch}
-/* secondary frames */
-.row{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:20px;align-items:start}
-.phone{width:100%;max-width:330px;border:8px solid var(--ink);border-radius:30px;overflow:hidden;background:var(--card);position:relative}
-.phone .top{padding:10px 12px}.phone .logo{font-size:21px}.phone .nav{display:none}
-.burger{margin-left:auto;font-size:22px}
-.phone .hero{grid-template-columns:1fr;padding:18px 14px;gap:10px}.phone .hero h2{font-size:27px}
-.phone .mascot{display:none}.phone .btn.big{width:100%;justify-content:center}
-.phone .stores{padding:10px 12px 0;flex-wrap:nowrap;overflow-x:auto}
-.phone .grid{grid-template-columns:1fr 1fr;padding:12px;gap:10px}
-.sticky{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 10px;display:flex;gap:8px}
-.sticky .btn{flex:1;justify-content:center;padding:10px}
-.notes{display:grid;gap:12px}
-.notes .frame{padding:16px}.notes h3{font-size:19px;margin-bottom:6px}
-.notes ul{margin:0;padding-left:18px;color:var(--mut)}.notes li{margin:3px 0}
-.pg{padding:16px 18px}.pg h2{font-size:26px;margin-bottom:10px}
-.cps2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.feat{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:12px}
-.feat .img{aspect-ratio:16/9;font-size:56px;border-radius:12px}
-@media (max-width:760px){.row{grid-template-columns:1fr}.phone{margin:0 auto}.hero h2{font-size:34px}}
-
-/* Site real responsivo a partir do esboço aprovado. */
-.site{min-width:0;max-width:1440px;margin:0 auto;background:var(--card);min-height:100vh}
-.top{flex-wrap:wrap;gap:12px}.logo{text-decoration:none}.nav{min-width:210px}.top>.btn{font-size:13px;padding:10px 14px}
-.mascot{width:250px;height:auto;max-width:100%;border:0;box-shadow:none;background:none;border-radius:0;object-fit:contain}
-.hero{grid-template-columns:1.5fr 1fr}.hero h2{font-size:42px}
-.chip{cursor:pointer;font-family:inherit;color:var(--ink)}.stores{gap:8px}
-.catalog-tools{padding:16px 22px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.search{display:flex;align-items:center;gap:8px;flex:1;min-width:220px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:10px 16px}.search>span{font-size:23px;line-height:1}.search input{width:100%;background:none;color:var(--ink);border:0;outline:none;font:inherit}.search:focus-within{outline:2px solid var(--red)}
-.sort{padding:0;gap:18px}.sort button{font:700 14px 'DM Sans',sans-serif;background:none;border:0;color:var(--mut);padding:8px 0;cursor:pointer}.sort button.on{color:var(--ink);border-bottom:3px solid var(--red)}
-.feed-status{margin:10px 22px 0;color:var(--mut);font-size:13px}.img img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.img .off,.img .st{z-index:1}.p h3{min-height:36px}.p .offer-link{margin-top:auto}.p .details{font:500 12px 'DM Sans';color:var(--mut);background:none;border:0;text-decoration:underline;cursor:pointer;align-self:flex-start;padding:0}.p .pr{min-height:33px}.p .old{min-height:18px;display:block}
-.empty{grid-column:1/-1;padding:25px 0;color:var(--mut)}.load-more{text-align:center;padding:0 20px 24px}.muted{color:var(--mut)}
-.cp{min-width:0}.cp>div{min-width:0}.cp strong{display:block}.cp .coupon-title{font-size:13px;margin:4px 0;line-height:1.4}.cp .code{gap:6px;flex-wrap:wrap;word-break:break-word}.code button,.code a{border:0;font:700 12px 'DM Sans';background:var(--ink);color:var(--bg);padding:5px 10px;border-radius:6px;cursor:pointer;text-decoration:none}.cp b{font-size:20px;min-width:74px;max-width:84px}.view-panel{padding:26px 22px 50px}.view-panel h1{font-size:32px}.view-panel .stores{padding:0 0 20px}.view-panel .blog{margin-top:24px}.post .img{position:relative}
-.sticky{display:none}dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;max-width:540px;width:calc(100% - 32px);max-height:85vh;padding:24px}dialog::backdrop{background:#0008}.dialog-close{float:right;cursor:pointer;background:none;border:0;font-size:24px;color:var(--ink)}dialog pre{white-space:pre-wrap;font:400 15px/1.6 'DM Sans';overflow-wrap:anywhere}
-[hidden]{display:none!important}
-@media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}.cps{grid-template-columns:1fr}.top{gap:10px}.hero h2{font-size:36px}}
-@media(max-width:640px){.top{padding:12px 14px}.top>.btn{display:none}.nav{flex:0 0 100%;min-width:0;justify-content:center}.hero{grid-template-columns:1fr;padding:24px 18px;gap:16px}.hero h2{font-size:32px}.hero .mascot{width:145px;grid-row:1;justify-self:end;margin-bottom:-45px;opacity:.95}.hero>div{position:relative;z-index:1}.hero h2{max-width:90%}.hero .mascot+*{margin:0}.cta .big{width:100%;justify-content:center;font-size:15px}.hero .mascot{display:none}.stores{padding:14px 12px 0;flex-wrap:nowrap;overflow-x:auto}.chip{white-space:nowrap;font-size:12px;padding:7px 12px}.catalog-tools{padding:14px 12px 0;gap:8px}.search{flex-basis:100%}.feed-status{margin:10px 12px 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 12px}.p h3{font-size:13px;min-height:50px}.p .pr{font-size:22px}.feedcta{padding:16px}.feedcta h3{font-size:22px}.sec{padding:8px 12px 24px}.sec h2{font-size:23px;gap:8px}.blog{grid-template-columns:1fr}.view-panel{padding:24px 14px 40px}.foot{flex-direction:column;padding-bottom:88px}.sticky{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;padding-bottom:max(8px,env(safe-area-inset-bottom));box-shadow:0 -3px 15px #0001}.sticky .btn{font-size:14px}.cps{grid-template-columns:1fr}}
-
-@media(max-width:640px){.hero .mascot{display:block;grid-row:auto;justify-self:center;width:160px;margin:0}.hero h2{max-width:100%}}
-
-.top{background:#E50914;border-bottom:0}
-.top .header-brand{display:flex;align-items:center;flex-shrink:0;width:150px;height:60px;overflow:visible}
-.top .header-brand img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(2)}
-.top .nav a{color:#fff}
-.top .nav a.on{background:#fff;color:#E50914}
-.top .nav a:focus-visible{outline:3px solid #FFCE00;outline-offset:2px}
-
-/* Fundo contínuo e banner destacado. */
-.site{background:var(--bg)}
-.top{position:relative;isolation:isolate}
-.top::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:#E50914;z-index:-1}
-.hero{margin:24px 22px 20px;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(23,18,15,.06)}
-.search{background:var(--card)}
-@media(max-width:640px){.hero{margin:18px 12px 16px;border-radius:18px}}
-
-/* Rodapé institucional compartilhado. */
-.foot.institutional-footer{display:block;position:relative;isolation:isolate;background:#17120f;color:#eee2c8;padding:42px 22px 0;font-size:14px;line-height:1.6}
-.institutional-footer::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:#17120f;z-index:-1}
-.footer-columns{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:42px;padding-bottom:34px}
-.footer-brand{display:inline-block;font-family:'Baloo 2',sans-serif;font-size:29px;line-height:1.2;font-weight:800;text-transform:none;color:#ffc928;text-decoration:none;margin-bottom:12px}
-.footer-about p{margin:0;max-width:47ch;color:#cdbf9e}
-.institutional-footer nav h2{font:700 13px/1.4 'DM Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#ffc928;margin:4px 0 17px}
-.institutional-footer nav a{display:block;width:fit-content;color:#eee2c8;text-decoration:none;margin:0 0 9px}
-.institutional-footer a:hover{color:#fff;text-decoration:underline}
-.institutional-footer a:focus-visible{outline:2px solid #ffc928;outline-offset:4px;border-radius:2px}
-.footer-bottom{padding:19px 0 22px;border-top:1px solid #4a3d29;text-align:center;font-size:13px;color:#ae9b6c}
-.institutional-site{display:flex;flex-direction:column}
-.institution-page{flex:1;max-width:800px;width:100%;margin:0 auto;padding:38px 24px 54px}
-.breadcrumb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;font-size:13px;color:var(--mut)}
-.breadcrumb a{color:var(--red);text-decoration:none}.breadcrumb a:hover{text-decoration:underline}
-.institution-page h1{font-size:clamp(30px,5vw,42px);margin-bottom:14px}
-.page-lead{font-size:18px;color:var(--mut);line-height:1.65;margin:0 0 28px}
-.page-meta{font-size:13px;color:var(--mut);margin:0 0 28px}
-.institution-page h2{font:800 24px/1.2 'Baloo 2',sans-serif;margin:30px 0 10px}
-.institution-page p,.institution-page li{line-height:1.75}
-.institution-page a{color:var(--red);text-underline-offset:3px}
-.institution-page .btn{color:#fff}.institution-page .cta{margin:24px 0}
-.institution-page details{border-bottom:1px solid var(--line);padding:18px 0}
-.institution-page summary{font-weight:700;font-size:17px;cursor:pointer;line-height:1.5}
-.institution-page details p{margin:12px 0 0;color:var(--mut)}
-.contact-links{display:flex;gap:10px;flex-wrap:wrap}
-@media(max-width:640px){.footer-columns{grid-template-columns:1fr 1fr;gap:28px 20px}.footer-about{grid-column:1/-1}.foot.institutional-footer{padding:32px 16px 0}.footer-bottom{padding-bottom:90px}.institution-page{padding:28px 18px 40px}}
-
-/* Cabeçalho centralizado e banner compacto no celular. */
-@media(max-width:640px){
-.top{justify-content:center}
-.top .header-brand{margin-inline:auto}
-.hero{grid-template-columns:minmax(0,1fr) 88px;padding:18px 16px;gap:10px 12px;margin-top:14px}
-.hero>div{display:contents}
-.hero h2{grid-column:1/-1;font-size:clamp(25px,6.7vw,28px);line-height:1.12}
-.hero p{grid-column:1/-1;font-size:14px;line-height:1.45;margin:0 0 2px;max-width:none}
-.hero .cta{grid-column:1;flex-direction:column;gap:8px}
-.hero .cta .big{width:100%;font-size:13px;line-height:1.3;padding:11px 12px;text-align:center}
-.hero .mascot{grid-column:2;grid-row:auto;align-self:center;justify-self:center;width:88px;margin:0}
-}
-.ml-coupon-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.ml-coupon-tabs button{border:1px solid var(--line);border-radius:99px;padding:10px 16px;background:var(--card);color:var(--ink);font:700 13px 'DM Sans',sans-serif;cursor:pointer}.ml-coupon-tabs button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}.ml-coupon-tabs button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}#ml-coupon-order{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin-bottom:12px}#ml-coupon-sort{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;max-width:100%}#ml-coupon-status{margin:8px 0 18px}
-.cp .code .coupon-combined{width:100%;padding:10px 12px;font-weight:700}.coupon-combined:disabled{opacity:.6;cursor:wait}.coupon-combined:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-#shopee-coupon-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 22px}.shopee-coupon-highlight{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:18px 20px;border:1px solid #f9ba98;border-radius:14px;background:#fff0e7;color:#3c2116;text-decoration:none}.shopee-coupon-highlight strong{font-size:18px;line-height:1.35}.shopee-coupon-highlight span{font-size:14px;font-weight:700;color:#c53b12}.shopee-coupon-highlight:focus-visible{outline:3px solid var(--red);outline-offset:3px}@media(max-width:640px){#shopee-coupon-highlights{grid-template-columns:1fr}.shopee-coupon-highlight{padding:16px}.shopee-coupon-highlight strong{font-size:17px}}
-.coupon-group-callout{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 22px;margin:22px 0 26px;background:#fff3ca;color:#241b10;border:1px solid #ecdba4;border-radius:16px}.coupon-group-callout strong{font-size:20px;line-height:1.3;display:block}.coupon-group-callout p{font-size:14px;line-height:1.5;margin:6px 0 0}.coupon-group-callout .cta{display:flex;gap:10px;flex-wrap:wrap;margin:0;flex-shrink:0}@media(max-width:760px){.coupon-group-callout{flex-direction:column;align-items:stretch;padding:18px;gap:16px}.coupon-group-callout .cta .btn{flex:1;text-align:center}}
-.coupon-offers-link{display:block;margin-top:12px;padding:9px 10px;border:1px solid #e11d2e;border-radius:8px;background:#e11d2e;color:#fff;text-align:center;text-decoration:none;font-size:12px;font-weight:700;line-height:1.4;transition:background-color .15s,border-color .15s}.coupon-offers-link:hover{background:#bd1423;border-color:#bd1423;color:#fff;text-decoration:none}.coupon-offers-link:focus-visible{outline:3px solid var(--yel);outline-offset:2px}.offer-coupon-filter{padding:20px;margin:18px 0;background:var(--soft);border:1px solid var(--line);border-radius:14px}.offer-coupon-filter h2{font-size:25px;overflow-wrap:anywhere}.offer-coupon-filter p{margin:10px 0}.offer-ended-label{font-size:12px;color:var(--mut);display:block;margin-top:8px}
-
-/* Keep the enlarged brand artwork outside the navigation's touch layer. */
-.top .header-brand{position:relative;z-index:0}
-.top .header-brand img,.top::before{pointer-events:none}
-.top .nav{position:relative;z-index:1}
-@media(max-width:640px){.top .nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:72px;touch-action:manipulation}}
-.home-shopee-daily .coupon-daily-link{display:block;width:100%;padding:10px 12px;text-align:center;font-weight:700;line-height:1.4}
-.post h3 a,.post h3 a:visited{color:var(--ink);text-decoration:none}.post h3 a:hover{color:var(--red);text-decoration:underline}.post .blog-thumb{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--soft)}.post .blog-thumb img{display:block;width:100%;height:100%;object-fit:cover}.post h3 a:focus-visible,.post .blog-thumb:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
-.offer-card-community{display:flex;gap:6px;flex-wrap:wrap}.offer-card-community button,.offer-card-community a{display:inline-flex;align-items:center;min-height:36px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:700 13px "DM Sans",sans-serif;text-decoration:none;cursor:pointer}.offer-card-community button[aria-pressed="true"]{background:var(--soft)}.offer-card-community button:disabled{opacity:.55;cursor:wait}
-.p a.img{text-decoration:none;color:inherit}.p h3 a{color:inherit;text-decoration:none}.p h3 a:hover{color:var(--red);text-decoration:underline}
-.offer-badges{display:flex;flex-wrap:wrap;gap:5px}
-.offer-badge{display:inline-flex;align-items:center;gap:4px;font:700 11px/1.2 "DM Sans",sans-serif;padding:3px 8px;border-radius:99px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.badge-highlight{background:#fff0e6;color:#c2330a;border:1px solid #f7bfa0}
-.badge-coupon{background:var(--soft);color:#6e4b00;border:1px solid #ecd48a}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge-highlight{background:#3d1b10;color:#ffb499;border-color:#70331e}:root:not([data-theme="light"]) .badge-coupon{background:#3a3010;color:#ffd86b;border-color:#69551c}}
-:root[data-theme="dark"] .badge-highlight{background:#3d1b10;color:#ffb499;border-color:#70331e}
-:root[data-theme="dark"] .badge-coupon{background:#3a3010;color:#ffd86b;border-color:#69551c}
-.empty-state{grid-column:1/-1;padding:24px 0;color:var(--mut);display:flex;flex-direction:column;align-items:flex-start;gap:12px}.empty-actions{display:flex;gap:10px;flex-wrap:wrap}.empty-action{font-size:13px;padding:8px 16px}
-.catalog-pagination{opacity:.82;font-size:13px;border-top:1px solid var(--line);margin-top:6px;padding-top:14px}
-.categories-wrap{position:relative;display:flex;align-items:center;padding:10px 22px 4px}.categories{display:flex;gap:8px;padding:0;flex-wrap:nowrap;align-items:center;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;flex:1;min-width:0}.categories::-webkit-scrollbar{display:none}.categories .chip{font-size:13px;padding:6px 12px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0}.categories .chip .cat-badge{opacity:.7;font-weight:500;margin-left:4px}.cat-arrow{flex-shrink:0;width:30px;height:30px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 18px/1 "DM Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,background-color .15s;padding:0 0 2px}.cat-arrow:hover{border-color:var(--ink);background:var(--soft)}.cat-prev{margin-right:6px}.cat-next{margin-left:6px}.categories-wrap.has-next:not(.has-prev) .categories,.coupons-carousel-wrap.has-next:not(.has-prev) #home-coupons{-webkit-mask-image:linear-gradient(to right,#000 92%,transparent);mask-image:linear-gradient(to right,#000 92%,transparent)}.categories-wrap.has-prev.has-next .categories,.coupons-carousel-wrap.has-prev.has-next #home-coupons{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}.categories-wrap.has-prev:not(.has-next) .categories,.coupons-carousel-wrap.has-prev:not(.has-next) #home-coupons{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000);mask-image:linear-gradient(to right,transparent,#000 6%,#000)}.coupons-carousel-wrap{position:relative;display:flex;align-items:center}#home-coupons.cps{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;flex:1;min-width:0;padding:2px 0}#home-coupons.cps::-webkit-scrollbar{display:none}#home-coupons .cp{flex:0 0 320px;max-width:85vw;scroll-snap-align:start}
-.grid.grouped{display:block;padding:14px 22px 18px}
-.category-section{margin-bottom:28px}.category-section:last-child{margin-bottom:0}
-.category-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
-.category-header h2{font-size:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.category-header h2 a{color:inherit;text-decoration:none}.category-header h2 a:hover{color:var(--red)}
-.category-header .cat-count{font:500 13px "DM Sans",sans-serif;color:var(--mut)}
-.category-see-all{background:none;border:1.5px solid var(--line);border-radius:99px;padding:5px 14px;font:700 13px "DM Sans",sans-serif;color:var(--red);cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
-.category-see-all:hover{border-color:var(--red);background:var(--soft)}
-.hero .category-breadcrumb{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-size:13px;color:var(--mut)}.hero .category-breadcrumb a{color:var(--red);text-decoration:none;font-weight:700}.hero .category-breadcrumb a:hover{text-decoration:underline}.hero h1{font-size:40px;font-weight:800}@media(max-width:640px){.hero h1{grid-column:1/-1;font-size:clamp(21px,6vw,25px);line-height:1.12}}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(min-width:1240px){.grid,.category-grid{grid-template-columns:repeat(5,1fr)}}
-@media(max-width:980px){.category-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.top{padding:8px 12px;gap:6px}.top .header-brand{width:124px;height:44px}.top .nav a{min-height:36px;padding:5px 12px;font-size:13px}.hero{margin:10px 12px 8px;padding:12px 14px;gap:6px 10px;border-radius:14px;grid-template-columns:minmax(0,1fr) 68px}.hero h2{font-size:clamp(20px,5.8vw,24px);line-height:1.12}.hero p{font-size:12.5px;line-height:1.35;margin:0}.hero .cta .big{padding:9px 12px;font-size:13px}.hero .mascot{width:68px}.stores{padding:8px 12px 0;gap:6px;scrollbar-width:none;-ms-overflow-style:none}.stores::-webkit-scrollbar{display:none}.categories-wrap{padding:6px 0 0}.cat-arrow{display:none!important}.categories{padding:0 28px 0 12px;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent)!important;mask-image:linear-gradient(to right,#000 88%,transparent)!important}.categories::-webkit-scrollbar{display:none}#home-coupons.cps{padding:2px 20px 2px 0;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent)!important;mask-image:linear-gradient(to right,#000 90%,transparent)!important}#home-coupons .cp{flex:0 0 280px;max-width:84vw}.catalog-tools{padding:8px 12px 0;gap:6px}.search{padding:7px 12px}.sort{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-right:24px;scrollbar-width:none;-ms-overflow-style:none;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}.sort::-webkit-scrollbar{display:none}.sort button{white-space:nowrap;padding:6px 0;font-size:13px}.feed-status{margin:6px 12px 0;font-size:12px}.grid{padding:10px 12px}.grid.grouped{padding:10px 12px}.category-header h2{font-size:19px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-
-/* UX 2026-12: hero compacto, h1, botão de compra em destaque e barra fixa do grupo. */
-.hero h1{font-weight:800;line-height:1.08}
-.hero h1 span{position:relative;white-space:nowrap}
-@media(min-width:641px){.hero{padding:20px 28px;margin:16px 22px 12px}.hero h1{font-size:34px}.hero p{margin:8px 0 14px}.hero .mascot{width:160px}}
-@media(min-width:641px) and (max-width:980px){.hero h1{font-size:30px}}
-.p .btn.offer-link{background:var(--red);color:#fff}
-.p .btn.offer-link:hover{background:#bd1423}
-.sticky-label{font:700 13px/1.2 "DM Sans",sans-serif;text-align:center;color:var(--ink)}
-.sticky-btns{display:flex;gap:8px}
-.sticky-btns .btn{flex:1;justify-content:center;padding:10px}
-
-@media(max-width:640px){
-.hero h1{grid-column:1/-1;font-size:clamp(20px,5.8vw,24px);line-height:1.12;max-width:100%}
-.hero .mascot{width:68px}
-.sticky{flex-direction:column;gap:6px;padding:8px 10px}
-.sticky .sticky-btns .btn{font-size:14px;padding:10px}
-.foot.institutional-footer .footer-bottom{padding-bottom:110px}
-}
-</style><link rel="canonical" href="https://despencou.com/"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/offer-profile.css?v=lembrar-login-20261104"><script defer src="/offer-profile.js?v=lembrar-login-20261104"></script><link rel="stylesheet" href="/catalog-pagination.css?v=catalog-pages-20261105"></head><body><div class="site">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Despencou – Ofertas, cupons e dicas</title><meta name="description" content="Ofertas da Shopee, Mercado Livre e Amazon, cupons e dicas do Despencou."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://midia.despencou.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap"><link rel="stylesheet" href="/home.css?v=ux-20261219"><link rel="canonical" href="https://despencou.com/"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/offer-profile.css?v=lembrar-login-20261104"><script defer src="/offer-profile.js?v=lembrar-login-20261104"></script><link rel="stylesheet" href="/catalog-pagination.css?v=catalog-pages-20261105"></head><body><div class="site">
     <div class="top">
-      <a class="logo header-brand" href="/" aria-label="Despencou — ofertas"><img src="/logofundotransparente.png" alt="DESPENCOU" width="116" height="48"></a>
+      <a class="logo header-brand" href="/" aria-label="Despencou — ofertas"><img src="/assets/logo-header.png" alt="DESPENCOU" width="140" height="90"></a>
       <div class="nav"><a class="on" href="/" data-tab="ofertas">Ofertas</a><a href="/cupons/" data-tab="cupons">Cupons</a><a href="/blog/" data-tab="blog">Blog</a></div>
       <a class="btn wa" href="https://entrar.despencou.com/zaphome" target="_blank" rel="noopener">Entrar no grupo do WhatsApp</a>
       <a class="btn tg" href="https://t.me/despencou" target="_blank" rel="noopener">Telegram</a>
@@ -229,12 +10,19 @@ h1,h2,h3,.logo{font-family:"Baloo 2","DM Sans",system-ui,sans-serif;line-height:
         <h1>As <span>melhores</span> promoções da Shopee, Mercado Livre e Amazon</h1>
         <p>Ofertas verificadas todos os dias, e as mais quentes chegam primeiro no grupo. Grupo 100% gratuito.</p>
         <div class="cta"><a class="btn wa big" href="https://entrar.despencou.com/zaphome" target="_blank" rel="noopener">Quero entrar no grupo do WhatsApp</a></div>
+        <div class="hero-proof"><span>✓ Curadoria diária</span><span>✓ Grupo 100% gratuito</span><span>✓ Sem spam</span></div>
       </div>
       <img class="mascot" src="/mascote.png" alt="Mascote do Despencou" width="250" height="250">
     </div>
-    <div class="stores" aria-label="Filtrar por loja"><button type="button" class="chip on" data-store="all">Todos</button><button type="button" class="chip" data-store="Mercado Livre">Mercado Livre</button><button type="button" class="chip" data-store="Amazon">Amazon</button><button type="button" class="chip" data-store="Shopee">Shopee</button></div>
-    <div class="categories-wrap"><button type="button" class="cat-arrow cat-prev" aria-label="Categorias anteriores" hidden>‹</button><div class="categories" id="category-filters" aria-label="Filtrar por categoria"><button type="button" class="chip on" data-category="all">Todas</button></div><button type="button" class="cat-arrow cat-next" aria-label="Próximas categorias" hidden>›</button></div>
-    <div class="catalog-tools" id="catalog-start"><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="product-search" placeholder="Pesquisar produtos" aria-label="Pesquisar produtos"></label><div class="sort"><button type="button" data-sort="recent" class="on">Recentes</button><button type="button" data-sort="highlights">Destaques</button><button type="button" data-sort="price">Menor preço</button></div></div><section id="offer-coupon-filter" class="offer-coupon-filter" hidden aria-label="Filtro por cupom"></section><p id="feed-status" class="feed-status" role="status">Carregando ofertas do Telegram…</p>
+    <div class="catalog-shell">
+      <div class="filter-drawer" id="filter-drawer" data-mobile-collapsed="true">
+        <div class="stores" aria-label="Filtrar por loja"><button type="button" class="chip on" data-store="all" aria-pressed="true">Todos</button><button type="button" class="chip" data-store="Mercado Livre" aria-pressed="false">Mercado Livre</button><button type="button" class="chip" data-store="Amazon" aria-pressed="false">Amazon</button><button type="button" class="chip" data-store="Shopee" aria-pressed="false">Shopee</button></div>
+        <div class="categories-wrap"><button type="button" class="cat-arrow cat-prev" aria-label="Categorias anteriores" hidden>‹</button><div class="categories" id="category-filters" aria-label="Filtrar por categoria"><button type="button" class="chip on" data-category="all">Todas</button></div><button type="button" class="cat-arrow cat-next" aria-label="Próximas categorias" hidden>›</button></div>
+      </div>
+      <div class="catalog-tools" id="catalog-start"><div class="search-row"><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="product-search" placeholder="Pesquisar produtos" aria-label="Pesquisar produtos"></label><button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-drawer">⚙ Filtrar<span class="filter-count" id="filter-count" hidden>0</span></button></div><div class="sort"><button type="button" data-sort="recent" class="on">Recentes</button><button type="button" data-sort="highlights">Destaques</button><button type="button" data-sort="price">Menor preço</button></div></div>
+      <section id="offer-coupon-filter" class="offer-coupon-filter" hidden aria-label="Filtro por cupom"></section>
+      <p id="feed-status" class="feed-status" role="status">Carregando ofertas do Telegram…</p>
+    </div>
     <div class="grid" id="g1"></div><div class="load-more"><button class="btn ghost" id="load-more" type="button" hidden>Carregar mais ofertas</button></div><nav id="catalog-pagination" class="catalog-pagination" aria-label="Páginas de ofertas"></nav>
     <div class="sec"><h2>Cupons de hoje <a href="/cupons/">Ver todos</a></h2>
       <div class="coupons-carousel-wrap"><button type="button" class="cat-arrow cat-prev" aria-label="Cupons anteriores" hidden>‹</button><div class="cps" id="home-coupons"></div><button type="button" class="cat-arrow cat-next" aria-label="Próximos cupons" hidden>›</button></div>
@@ -247,7 +35,7 @@ h1,h2,h3,.logo{font-family:"Baloo 2","DM Sans",system-ui,sans-serif;line-height:
       </div>
     </div>
 </main>
-<section id="coupon-view" class="view-panel" hidden><h1>Cupons disponíveis</h1><p class="muted">Cupons para economizar nas suas lojas favoritas. Confira as condições e a validade antes de usar.</p><aside class="coupon-group-callout" aria-label="Receba cupons no grupo"><div><strong>Receba os cupons na hora no nosso grupo</strong><p>Entre grátis e acompanhe os novos cupons assim que forem publicados.</p></div><div class="cta"><a class="btn wa" href="https://entrar.despencou.com/zaphome" target="_blank" rel="noopener noreferrer">Entrar no WhatsApp</a><a class="btn tg" href="https://t.me/despencou" target="_blank" rel="noopener noreferrer">Entrar no Telegram</a></div></aside><div class="stores" id="coupon-filters"><button class="chip on" data-coupon-store="Mercado Livre">Mercado Livre</button><button class="chip" data-coupon-store="Shopee">Shopee</button><button class="chip" data-coupon-store="Amazon">Amazon</button></div><div id="shopee-coupon-highlights" hidden><a class="shopee-coupon-highlight" href="https://shopee.com.br/m/cupom-de-desconto?mmp_pid=an_18383820308&amp;uls_trackid=56tagngk00jl&amp;utm_campaign=id_4nuHsmrDJHB&amp;utm_content=----&amp;utm_medium=affiliates&amp;utm_source=an_18383820308&amp;utm_term=fpq999xi8yuy" target="_blank" rel="sponsored noopener noreferrer"><strong>Confira os cupons do dia na Shopee</strong><span>Conferir cupons →</span></a><a class="shopee-coupon-highlight" href="https://s.shopee.com.br/50ZpuvznP6" target="_blank" rel="sponsored noopener noreferrer"><strong>CUPOM DE TECNOLOGIA</strong><span>Ver cupom de tecnologia →</span></a><a class="shopee-coupon-highlight" href="https://s.shopee.com.br/3VlGPvA29x" target="_blank" rel="sponsored noopener noreferrer"><strong>OFERTAS RELÂMPAGO NA SHOPEE</strong><span>Ver ofertas relâmpago →</span></a></div><div id="ml-coupon-controls" hidden><div class="ml-coupon-tabs" role="tablist" aria-label="Cupons do Mercado Livre"><button type="button" role="tab" data-ml-coupon-tab="today" aria-selected="true" aria-controls="coupon-list">SAIU HOJE</button><button type="button" role="tab" data-ml-coupon-tab="expires" aria-selected="false" aria-controls="coupon-list">ESGOTA HOJE</button><button type="button" role="tab" data-ml-coupon-tab="all" aria-selected="false" aria-controls="coupon-list">TODOS OS CUPONS</button></div><label id="ml-coupon-order" hidden>Ordenar por <select id="ml-coupon-sort"><option value="recent">Mais recentes</option><option value="discount">Maior desconto (%)</option><option value="relevant">Mais relevantes</option><option value="maximum">Maior desconto máximo (R$)</option></select></label><p id="ml-sort-note" class="t" hidden>Ordenado pelo percentual de desconto; cupons em reais aparecem ao final.</p><p id="ml-coupon-status" class="t" role="status"></p></div><div class="cps" id="coupon-list"></div></section>
+<section id="coupon-view" class="view-panel" hidden><h1>Cupons disponíveis</h1><p class="muted">Cupons para economizar nas suas lojas favoritas. Confira as condições e a validade antes de usar.</p><aside class="coupon-group-callout" aria-label="Receba cupons no grupo"><div><strong>Receba os cupons na hora no nosso grupo</strong><p>Entre grátis e acompanhe os novos cupons assim que forem publicados.</p></div><div class="cta"><a class="btn wa" href="https://entrar.despencou.com/zaphome" target="_blank" rel="noopener noreferrer">Entrar no WhatsApp</a><a class="btn tg" href="https://t.me/despencou" target="_blank" rel="noopener noreferrer">Entrar no Telegram</a></div></aside><div class="stores" id="coupon-filters"><button type="button" class="chip on" data-coupon-store="Mercado Livre" aria-pressed="true">Mercado Livre</button><button type="button" class="chip" data-coupon-store="Shopee" aria-pressed="false">Shopee</button><button type="button" class="chip" data-coupon-store="Amazon" aria-pressed="false">Amazon</button></div><div id="shopee-coupon-highlights" hidden><a class="shopee-coupon-highlight" href="https://shopee.com.br/m/cupom-de-desconto?mmp_pid=an_18383820308&amp;uls_trackid=56tagngk00jl&amp;utm_campaign=id_4nuHsmrDJHB&amp;utm_content=----&amp;utm_medium=affiliates&amp;utm_source=an_18383820308&amp;utm_term=fpq999xi8yuy" target="_blank" rel="sponsored noopener noreferrer"><strong>Confira os cupons do dia na Shopee</strong><span>Conferir cupons →</span></a><a class="shopee-coupon-highlight" href="https://s.shopee.com.br/50ZpuvznP6" target="_blank" rel="sponsored noopener noreferrer"><strong>CUPOM DE TECNOLOGIA</strong><span>Ver cupom de tecnologia →</span></a><a class="shopee-coupon-highlight" href="https://s.shopee.com.br/3VlGPvA29x" target="_blank" rel="sponsored noopener noreferrer"><strong>OFERTAS RELÂMPAGO NA SHOPEE</strong><span>Ver ofertas relâmpago →</span></a></div><div id="ml-coupon-controls" hidden><div class="ml-coupon-tabs" role="tablist" aria-label="Cupons do Mercado Livre"><button type="button" role="tab" data-ml-coupon-tab="today" aria-selected="true" aria-controls="coupon-list">SAIU HOJE</button><button type="button" role="tab" data-ml-coupon-tab="expires" aria-selected="false" aria-controls="coupon-list">ESGOTA HOJE</button><button type="button" role="tab" data-ml-coupon-tab="all" aria-selected="false" aria-controls="coupon-list">TODOS OS CUPONS</button></div><label id="ml-coupon-order" hidden>Ordenar por <select id="ml-coupon-sort"><option value="recent">Mais recentes</option><option value="discount">Maior desconto (%)</option><option value="relevant">Mais relevantes</option><option value="maximum">Maior desconto máximo (R$)</option></select></label><p id="ml-sort-note" class="t" hidden>Ordenado pelo percentual de desconto; cupons em reais aparecem ao final.</p><p id="ml-coupon-status" class="t" role="status"></p></div><div class="cps" id="coupon-list"></div></section>
 <section id="blog-view" class="view-panel" hidden><h1>Dicas do blog</h1><p class="muted">Em breve, dicas para escolher produtos e aproveitar descontos.</p><div class="blog" id="blog-list"><article class="post"><div class="img">🎧</div><div class="b"><h3>Como escolher um fone bluetooth bom e barato</h3><p class="t">Em breve</p></div></article><article class="post"><div class="img">🍳</div><div class="b"><h3>Air fryer: o que olhar antes de comprar</h3><p class="t">Em breve</p></div></article><article class="post"><div class="img">📉</div><div class="b"><h3>Como saber se o desconto é real</h3><p class="t">Em breve</p></div></article></div></section>
     <footer class="foot institutional-footer"><div class="footer-columns"><div class="footer-about"><a class="footer-brand" href="/">despencou.com</a><p>Ao comprar pelos links do site, podemos ganhar comissão de afiliado sem custo extra para você. Preços e estoque podem mudar a qualquer momento. Sem vínculo oficial com as lojas.</p></div><nav aria-label="Institucional"><h2>Institucional</h2><a href="/sobre/">Sobre nós</a><a href="/faq/">FAQ</a><a href="/contato/">Contato</a><a href="/privacidade/">Política de Privacidade</a><a href="/termos/">Termos de Uso</a></nav><nav aria-label="Redes sociais"><h2>Redes sociais</h2><a href="https://www.instagram.com/despencou_promos/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://x.com/despencoupromos" target="_blank" rel="noopener noreferrer">X (Twitter)</a><a href="https://www.tiktok.com/@despencoupromos" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://t.me/despencou" target="_blank" rel="noopener noreferrer">Telegram</a></nav></div><div class="footer-bottom">© 2026 despencou.com · Todos os direitos reservados.</div></footer>
-</div><div class="sticky" role="complementary" aria-label="Entre no grupo gratuito"><span class="sticky-label">📢 Entre no grupo gratuito</span><div class="sticky-btns"><a class="btn wa" href="https://entrar.despencou.com/zaphome" target="_blank" rel="noopener">WhatsApp</a><a class="btn tg" href="https://t.me/despencou" target="_blank" rel="noopener">Telegram</a></div></div><script src="./coupon-parser.js?v=amazon-link-20261019"></script><script src="/payment-parser.js?v=pagamento-20261014"></script><script src="/ml-coupon-tabs.js?v=horario-cupons-20261105"></script><script src="/offer-community.js?v=denuncias-20261104"></script><script src="/catalog-pagination.js?v=catalog-pages-20261105"></script><script src="/offer-categories.js?v=ux-20261210"></script><script src="./app.js?v=ux-20261218"></script><script defer src="/portal-tracker.js?v=portal-20261015"></script></body></html>
+</div><div class="sticky" role="complementary" aria-label="Entre no grupo gratuito"><span class="sticky-label">📢 Entre no grupo gratuito</span><div class="sticky-btns"><a class="btn wa" href="https://entrar.despencou.com/zaphome" target="_blank" rel="noopener">WhatsApp</a><a class="btn tg" href="https://t.me/despencou" target="_blank" rel="noopener">Telegram</a></div></div><script src="./coupon-parser.js?v=amazon-link-20261019"></script><script src="/payment-parser.js?v=pagamento-20261014"></script><script src="/ml-coupon-tabs.js?v=horario-cupons-20261105"></script><script src="/offer-community.js?v=denuncias-20261104"></script><script src="/catalog-pagination.js?v=catalog-pages-20261105"></script><script src="/offer-categories.js?v=ux-20261210"></script><script src="./app.js?v=ux-20261219"></script><script defer src="/portal-tracker.js?v=portal-20261015"></script></body></html>

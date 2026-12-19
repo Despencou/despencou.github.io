@@ -20,7 +20,7 @@ function card(item,map,now){
  const url=map[item.id]||'/oferta/?id='+encodeURIComponent(item.id);
  const photo=/^\/site-images\/tg-\d+\.jpg$/.test(item.image||'')?`<img src="https://midia.despencou.com${item.image}" alt="${esc(item.title)}" loading="lazy">`:'<span>🛍️</span>';
  const payment=payments.label(item);
- return `<article class="p"><a class="img" href="${esc(url)}" tabindex="-1" aria-hidden="true">${photo}${item.discount>0&&item.discount<100?`<span class="off">-${esc(item.discount)}%</span>`:''}<span class="st">${esc(item.store)}</span></a>${offerBadges(item)}<h3><a class="offer-title-link" href="${esc(url)}">${esc(item.title)}</a></h3><div><span class="old">${item.old_price?money(item.old_price):''}</span><div class="pr">${money(item.price)}</div>${payment?`<div class="t">${esc(payment)}</div>`:''}</div><a class="btn offer-link" href="${esc(url)}">Ver oferta</a><div class="offer-card-community" data-community-offer="${esc(item.id)}"><button type="button" disabled aria-label="Curtir oferta">♡</button><a href="${esc(url)}#comentarios" aria-label="Ver comentários da oferta">💬</a></div><span class="t">${age(item.published_at,now)}</span></article>`;
+ return `<article class="p"><a class="img" href="${esc(url)}" tabindex="-1" aria-hidden="true">${photo}${item.discount>0&&item.discount<100?`<span class="off">-${esc(item.discount)}%</span>`:''}<span class="st">${esc(item.store)}</span></a>${offerBadges(item)}<h3><a class="offer-title-link" href="${esc(url)}">${esc(item.title)}</a></h3><div><span class="old">${item.old_price?money(item.old_price):''}</span><div class="pr">${money(item.price)}</div>${payment?`<div class="t">${esc(payment)}</div>`:''}</div><a class="btn offer-link" href="${esc(url)}">Ver oferta</a><div class="offer-card-community" data-community-offer="${esc(item.id)}"><button type="button" disabled aria-label="Curtir oferta">♡</button><a href="${esc(url)}#comentarios" aria-label="Ver comentários da oferta">💬</a><button type="button" class="offer-share-btn" data-share-title="${esc(item.title)}" data-share-price="${esc(money(item.price))}" data-share-url="${esc(url)}" aria-label="Compartilhar oferta">↗</button></div><span class="t">${age(item.published_at,now)}</span></article>`;
 }
 const group='<div class="feedcta"><h3>Receba antes de acabar</h3><div>As ofertas mais quentes saem primeiro no grupo.</div><div class="cta"><a class="btn wa" href="https://entrar.despencou.com/zaphome" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="btn tg" href="https://t.me/despencou" target="_blank" rel="noopener noreferrer">Telegram</a></div></div>';
 function homeCouponCard(item,today){
@@ -51,12 +51,12 @@ function blogCards(posts){return posts.map(p=>`<article class="post">${/^\/asset
 function offers(feed){return feed.items.filter(i=>i.kind==='offer'&&/^tg-\d+$/.test(i.id||'')&&typeof i.title==='string'&&coupons.safeRetailer(i.url)&&Number.isFinite(i.price)&&i.price>0&&Number.isFinite(Date.parse(i.published_at))).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));}
 function categoryChips(all,activeCategory='all'){
  const counts=Object.fromEntries(categories.group(all).map(g=>[g.id,g.items.length]));
- const allChip=`<a class="chip${activeCategory==='all'?' on':''}" href="/" data-category="all">Todas<span class="cat-badge">(${all.length})</span></a>`;
+ const allChip=`<a class="chip${activeCategory==='all'?' on':''}" href="/" data-category="all"${activeCategory==='all'?' aria-current="page"':''}>Todas<span class="cat-badge">(${all.length})</span></a>`;
  const items=categories.list.filter(c=>c.indexable||counts[c.id]>0).map(c=>{
   const count=counts[c.id]||0;
   const active=activeCategory===c.id?' on':'';
-  if(c.indexable)return `<a class="chip${active}" href="${c.url}" data-category="${esc(c.id)}">${c.icon} ${esc(c.label)}<span class="cat-badge">(${count})</span></a>`;
-  return `<button type="button" class="chip${active}" data-category="${esc(c.id)}">${c.icon} ${esc(c.label)}<span class="cat-badge">(${count})</span></button>`;
+  if(c.indexable)return `<a class="chip${active}" href="${c.url}" data-category="${esc(c.id)}"${active?' aria-current="page"':''}>${c.icon} ${esc(c.label)}<span class="cat-badge">(${count})</span></a>`;
+  return `<button type="button" class="chip${active}" data-category="${esc(c.id)}" aria-pressed="${active?'true':'false'}">${c.icon} ${esc(c.label)}<span class="cat-badge">(${count})</span></button>`;
  }).join('');
  return allChip+items;
 }
@@ -70,7 +70,7 @@ function render(template,feed,map,posts,now=new Date(),page=1){
  let html=template.replace('<div class="grid" id="g1"></div>',()=>`<div class="grid" id="g1">${cards||'<p class="empty">Nenhuma oferta disponível agora. Acompanhe o grupo para receber as próximas.</p>'}</div>`)
   .replace('<div class="cps" id="home-coupons"></div>',()=>`<div class="cps" id="home-coupons">${homeCouponsHtml(feed,now)}</div>`)
   .replace('<div class="categories" id="category-filters" aria-label="Filtrar por categoria"><button type="button" class="chip on" data-category="all">Todas</button></div>',()=>`<div class="categories" id="category-filters" aria-label="Filtrar por categoria">${categoryChips(all,'all')}</div>`)
-  .replace('Carregando ofertas do Telegram…',()=>`Ofertas atualizadas · Preços e estoque podem mudar na loja.`)
+  .replace('Carregando ofertas do Telegram…',()=>`${all.length?`${all.length} ofertas · Atualizado ${age(all[0].published_at,now)} · `:''}Links de afiliado (sem custo extra) · Preços e estoque podem mudar na loja.`)
   .replace(/(<div class="blog" id="home-blog">)[\s\S]*?(<\/div>\s*<\/div>\s*<\/main>)/,()=>`<div class="blog" id="home-blog">${blogCards(articles)}</div></div></main>`)
   .replace(/<div class="blog" id="blog-list">[\s\S]*?<\/div><\/section>/,()=>`<div class="blog" id="blog-list">${blogCards(articles)}</div></section>`)
   .replace('Em breve, dicas para escolher produtos e aproveitar descontos.','Dicas para escolher produtos e aproveitar descontos.')
@@ -119,7 +119,7 @@ function renderCategory(template,feed,map,posts,categoryId,now=new Date()){
   .replace('<div class="grid" id="g1"></div>',()=>`<div class="grid" id="g1">${cards||`<p class="empty">Nenhuma oferta ativa em ${esc(cat.label)} no momento. Confira outras categorias ou entre no grupo para receber as próximas.</p>`}</div>`)
   .replace('<div class="cps" id="home-coupons"></div>',()=>`<div class="cps" id="home-coupons">${homeCouponsHtml(feed,now)}</div>`)
   .replace('<div class="categories" id="category-filters" aria-label="Filtrar por categoria"><button type="button" class="chip on" data-category="all">Todas</button></div>',()=>`<div class="categories" id="category-filters" aria-label="Filtrar por categoria">${categoryChips(all,cat.id)}</div>`)
-  .replace('Carregando ofertas do Telegram…',()=>`${catOffers.length} oferta(s) em ${cat.label} · Preços e estoque podem mudar na loja.`)
+  .replace('Carregando ofertas do Telegram…',()=>`${catOffers.length} oferta(s) em ${cat.label}${catOffers.length?` · Atualizado ${age(catOffers[0].published_at,now)}`:''} · Links de afiliado (sem custo extra) · Preços e estoque podem mudar na loja.`)
   .replace(/(<div class="blog" id="home-blog">)[\s\S]*?(<\/div>\s*<\/div>\s*<\/main>)/,()=>`<div class="blog" id="home-blog">${blogCards(articles)}</div></div></main>`)
   .replace(/<div class="blog" id="blog-list">[\s\S]*?<\/div><\/section>/,()=>`<div class="blog" id="blog-list">${blogCards(articles)}</div></section>`)
   .replace('Em breve, dicas para escolher produtos e aproveitar descontos.','Dicas para escolher produtos e aproveitar descontos.')
