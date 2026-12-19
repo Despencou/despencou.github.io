@@ -167,10 +167,12 @@ h1,h2,h3,.logo{font-family:"Baloo 2","DM Sans",system-ui,sans-serif;line-height:
 .sticky-label{font:700 13px/1.2 "DM Sans",sans-serif;text-align:center;color:var(--ink)}
 .sticky-btns{display:flex;gap:8px}
 .sticky-btns .btn{flex:1;justify-content:center;padding:10px}
+.top .nav{position:relative;z-index:1;align-items:center}
+.top .nav a{display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
 @media(max-width:640px){
 .top{padding:8px 12px;gap:6px}
 .top .header-brand{width:auto;height:40px}
-.top .nav a{min-height:36px;padding:5px 12px;font-size:13px}
+.top .nav a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:72px;padding:5px 12px;font-size:13px;line-height:1.2;touch-action:manipulation}
 .sticky{flex-direction:column;gap:6px;padding:8px 10px}
 .sticky .sticky-btns .btn{font-size:14px;padding:10px}
 .foot.institutional-footer .footer-bottom{padding-bottom:110px}

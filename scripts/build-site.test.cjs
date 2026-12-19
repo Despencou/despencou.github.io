@@ -41,7 +41,7 @@ test('Creatine article publishes five products, selected store links and article
   assert.match(html,/<small>Participação gratuita<\/small>/);
   assert.match(html,/de outros produtos com cupons para economizar ainda mais/);
   assert.match(html,/content="index,follow"/);assert.match(html,/BlogPosting/);assert.match(html,/"@type":"Organization","name":"Equipe Despencou"/);
-  assert.match(html,/href="\/blog.css\?v=internal-links-20261105"/);assert.doesNotMatch(html,/src="\/(oferta|coupon-parser|payment-parser).js/);
+  assert.match(html,/href="\/blog\.css\?v=ux-20261219-2"/);assert.doesNotMatch(html,/src="\/(oferta|coupon-parser|payment-parser).js/);
   assert.doesNotMatch(html,/zaphome|https:\/\/t.me\/despencou"|Carregando oferta/);
   assert.equal((html.match(/href="https:\/\/entrar.despencou.com\/blogcreatina"/g)||[]).length,3);
   assert.equal((html.match(/href="https:\/\/t.me\/\+YdlsNvv9AbBjZTgx"/g)||[]).length,4);
@@ -73,10 +73,13 @@ test('Permanent HTML preserves ended offers, safe coupons, and excludes draft bl
   const sitemap=await fs.readFile(path.join(out,'sitemap.xml'),'utf8');assert.doesNotMatch(sitemap,/\/oferta\/tg-1\//);assert.match(sitemap,/\/oferta\/tg-2\//);assert.doesNotMatch(sitemap,/\/teste\/|rascunho|\/blog\//);
   for(const slug of ['', 'mercado-livre/','shopee/','amazon/']){assert.ok(sitemap.includes('https://despencou.com/cupons/'+slug));assert.match(await fs.readFile(path.join(out,'cupons',slug,'index.html'),'utf8'),/content="index,follow"/);}
   assert.match(await fs.readFile(path.join(out,'blog/index.html'),'utf8'),/noindex,follow/);
+  assert.match(await fs.readFile(path.join(out,'blog/index.html'),'utf8'),/<a class="on" href="\/blog\/" data-tab="blog" aria-current="page">Blog<\/a>/);
   await fs.writeFile(path.join(root,'content/articles.json'),JSON.stringify([{published:true,slug:'guia-pronto',title:'Guia',description:'Dicas',author:'Despencou',published_at:'2026-10-14',paragraphs:['Artigo revisado.']} ]));
   await build(root,out,{items:[ended]},{items:[]},true);
   assert.match(await fs.readFile(path.join(out,'sitemap.xml'),'utf8'),/\/blog\/guia-pronto\//);
-  assert.match(await fs.readFile(path.join(out,'blog/guia-pronto/index.html'),'utf8'),/Artigo revisado\.|BlogPosting/);
+  const articleHtml=await fs.readFile(path.join(out,'blog/guia-pronto/index.html'),'utf8');
+  assert.match(articleHtml,/Artigo revisado\.|BlogPosting/);
+  assert.match(articleHtml,/<a class="on" href="\/blog\/" data-tab="blog" aria-current="page">Blog<\/a>/);
  }finally{await fs.rm(root,{recursive:true,force:true});}
 });
 test('Product-page instruction and Shopee redemption URL stay distinct from product URL',()=>{

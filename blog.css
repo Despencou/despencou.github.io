@@ -51,7 +51,7 @@ html,body{overflow-x:hidden}
  .blog-group{padding:23px 20px}
  .blog-group .cta{flex-direction:column}
  .blog-group .btn{width:100%;font-size:15px}
- .top .nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:72px;touch-action:manipulation}
+ .top .nav a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:72px;padding:5px 12px;font-size:13px;line-height:1.2;touch-action:manipulation}
 }
 
 /* Fotos reais dos produtos, com fundo branco também no modo escuro. */
