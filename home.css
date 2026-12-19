@@ -246,12 +246,13 @@ h1,h2,h3,.logo{font-family:"Baloo 2","DM Sans",system-ui,sans-serif;line-height:
 @media(max-width:640px){
 .top .header-brand{width:auto;height:40px}
 .hero{padding:12px 14px;gap:6px 10px;grid-template-columns:minmax(0,1fr) 64px}
-.hero>div{display:flex;flex-direction:column;gap:4px}
-.hero h1{font-size:clamp(19px,5.4vw,22px);line-height:1.12}
-.hero p{font-size:12.5px;line-height:1.35;margin:0}
-.hero .cta{display:none}
-.hero-proof{margin:4px 0 0;gap:4px 10px;font-size:11.5px}
-.hero .mascot{width:64px;align-self:center}
+.hero>div{display:contents}
+.hero h1{grid-column:1/-1;font-size:clamp(19px,5.4vw,22px);line-height:1.12}
+.hero p{grid-column:1;font-size:12.5px;line-height:1.35;margin:0;align-self:center}
+.hero .mascot{grid-column:2;grid-row:2;width:64px;align-self:center;justify-self:center}
+.hero .cta{grid-column:1/-1;display:flex;margin-top:4px}
+.hero .cta .big{width:100%;justify-content:center;padding:10px 14px;font-size:13.5px;line-height:1.25;text-align:center}
+.hero-proof{grid-column:1/-1;margin:2px 0 0;gap:4px 10px;font-size:11.5px}
 .catalog-tools{order:1;padding:10px 12px 0;gap:8px}
 .catalog-tools .search-row{display:flex;align-items:center;gap:8px;width:100%}
 .catalog-tools .search{flex:1;min-width:0;padding:8px 12px}
