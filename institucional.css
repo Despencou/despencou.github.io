@@ -160,3 +160,18 @@ h1,h2,h3,.logo{font-family:"Baloo 2","DM Sans",system-ui,sans-serif;line-height:
 .hero .cta .big{width:100%;font-size:13px;line-height:1.3;padding:11px 12px;text-align:center}
 .hero .mascot{grid-column:2;grid-row:auto;align-self:center;justify-self:center;width:88px;margin:0}
 }
+
+/* UX 2026-12: padronização do cabeçalho (logo recortada) e barra fixa do grupo com a home. */
+.top .header-brand{width:auto;height:52px;overflow:visible}
+.top .header-brand img{width:auto;height:100%;max-width:140px;object-fit:contain;transform:none}
+.sticky-label{font:700 13px/1.2 "DM Sans",sans-serif;text-align:center;color:var(--ink)}
+.sticky-btns{display:flex;gap:8px}
+.sticky-btns .btn{flex:1;justify-content:center;padding:10px}
+@media(max-width:640px){
+.top{padding:8px 12px;gap:6px}
+.top .header-brand{width:auto;height:40px}
+.top .nav a{min-height:36px;padding:5px 12px;font-size:13px}
+.sticky{flex-direction:column;gap:6px;padding:8px 10px}
+.sticky .sticky-btns .btn{font-size:14px;padding:10px}
+.foot.institutional-footer .footer-bottom{padding-bottom:110px}
+}

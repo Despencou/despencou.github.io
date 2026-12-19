@@ -29,7 +29,7 @@ function render(template,feed,store='',now=new Date()){
   let html=template.replace(/<title>.*?<\/title>/,()=>`<title>${pages.esc(title)} | Despencou</title>`)
     .replace(/<meta name="description" content="[^"]*">/,()=>`<meta name="description" content="${pages.esc(desc)}">`)
     .replace(/<meta name="robots" content="[^"]*">/,'<meta name="robots" content="index,follow">')
-    .replace('</head>',()=>`<link rel="canonical" href="${BASE+url}"><meta property="og:title" content="${pages.esc(title)}"><meta property="og:description" content="${pages.esc(desc)}"><meta property="og:url" content="${BASE+url}"><link rel="stylesheet" href="/coupon-pages.css?v=cupons-ux-20261214"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script></head>`)
+    .replace('</head>',()=>`<link rel="canonical" href="${BASE+url}"><meta property="og:title" content="${pages.esc(title)}"><meta property="og:description" content="${pages.esc(desc)}"><meta property="og:url" content="${BASE+url}"><link rel="stylesheet" href="/coupon-pages.css?v=cupons-ux-20261219"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script></head>`)
     .replace(/<main\b[^>]*>[\s\S]*?<\/main>/,()=>body)
     .replace(/<script src="\/(?:oferta|payment-parser|offer-community).js[^>]*><\/script>/g,'')
     .replace(/href="\/#cupons"/g,'href="/cupons/"')
