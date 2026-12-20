@@ -137,21 +137,27 @@
   },
   {
     "slug": "melhores-creatinas-2026",
-    "title": "MELHORES CREATINAS DE 2026",
-    "description": "Compare 5 creatinas da Growth, Dux, Dark Lab, Max Titanium e Soldiers, com faixas de preço e links de compra no Mercado Livre, Shopee e Amazon.",
+    "title": "As 5 melhores creatinas de 2026 (com custo por dose)",
+    "description": "Compare 5 creatinas da Growth, Dux, Dark Lab, Max Titanium e Soldiers com custo por dose, faixa de preço e links no Mercado Livre, Shopee e Amazon.",
     "category": "Suplementos · Guia de compra",
     "author": "Equipe Despencou",
     "author_type": "Organization",
     "published": true,
     "published_at": "2026-10-16T12:50:00-03:00",
     "paragraphs": [
-      "A creatina pode ajudar na força e no desempenho em exercícios curtos e intensos; confira cinco opções para comparar preços e economizar."
+      "A creatina monohidratada é um dos suplementos mais estudados para força e desempenho em exercícios curtos e intensos. Como os potes têm tamanhos muito diferentes, o preço do pote sozinho engana: o que importa é quanto custa cada dose.",
+      "Aqui você compara 5 opções com custo estimado por dose de 3 g, vê onde cada uma é vendida e acompanha as ofertas recentes do grupo."
     ],
     "blocks": [
       {
+        "type": "comparison",
+        "title": "Comparativo rápido: tamanho, doses e custo por dose",
+        "note": "Estimativa com dose de manutenção de 3 g por dia e as faixas de preço de referência abaixo."
+      },
+      {
         "type": "products",
         "title": "As melhores opções para comparar",
-        "note": "Preços de referência: o valor final pode variar com frete e cupons.",
+        "note": "Preços de referência (consultados em outubro): o valor final varia com frete, vendedor e cupons. O custo por dose é uma estimativa com a faixa de preço de cada produto e dose de 3 g por dia.",
         "items": [
           {
             "name": "Creatina 100% Pura 250 g Growth",
@@ -174,7 +180,18 @@
             "source": {
               "label": "Informações do produto — Drogasil",
               "url": "https://www.drogasil.com.br/growth-creatina-monohidratada-250g-1495305.html"
-            }
+            },
+            "grams": 250,
+            "price_min": 35,
+            "price_max": 60,
+            "badge": "Pote pequeno para testar",
+            "pros": [
+              "Disponível nas 3 lojas",
+              "Pote de 250 g para quem quer experimentar"
+            ],
+            "cons": [
+              "Custo por dose maior que os potes de 1 kg"
+            ]
           },
           {
             "name": "Creatina Dux Nutrition 300 g",
@@ -189,7 +206,18 @@
             "source": {
               "label": "Informações do fabricante — DUX",
               "url": "https://duxhumanhealth.com/produtos/creatina-monohidratada-pote-300g/"
-            }
+            },
+            "grams": 300,
+            "price_min": 40,
+            "price_max": 90,
+            "badge": "Marca conhecida, só na Amazon",
+            "pros": [
+              "Pote de 300 g"
+            ],
+            "cons": [
+              "Disponível só na Amazon neste guia",
+              "Faixa de preço bem ampla"
+            ]
           },
           {
             "name": "Creatina 100% Pura Dark Lab 1 kg",
@@ -212,7 +240,18 @@
             "source": {
               "label": "Informações do fabricante — Dark Lab",
               "url": "https://darklabsuplementos.com.br/products/creatina-refil-1kg-monohidratada-dark-lab"
-            }
+            },
+            "grams": 1000,
+            "price_min": 55,
+            "price_max": 80,
+            "badge": "Refil econômico de 1 kg",
+            "pros": [
+              "Refil de 1 kg com menor custo por dose",
+              "Disponível nas 3 lojas"
+            ],
+            "cons": [
+              "Pacote refil exige um pote para armazenar"
+            ]
           },
           {
             "name": "Creatina Max Titanium 300 g",
@@ -231,7 +270,17 @@
             "source": {
               "label": "Informações do fabricante — Max Titanium",
               "url": "https://www.maxtitanium.com.br/creatina-pote-300g/p"
-            }
+            },
+            "grams": 300,
+            "price_min": 30,
+            "price_max": 75,
+            "badge": "Menor preço de entrada",
+            "pros": [
+              "Faixa de preço começa em R$ 30"
+            ],
+            "cons": [
+              "Não está no Mercado Livre neste guia"
+            ]
           },
           {
             "name": "Creatina Soldiers Nutrition em pó 1 kg",
@@ -254,8 +303,33 @@
             "source": {
               "label": "Informações do fabricante — Soldiers Nutrition",
               "url": "https://soldiersnutrition.com.br/products/creatina-monohidratada-100-pura-importada-soldiers-nutrition-tamanho-1kg"
-            }
+            },
+            "grams": 1000,
+            "price_min": 50,
+            "price_max": 80,
+            "badge": "Menor custo por dose",
+            "pros": [
+              "1 kg com o menor custo mínimo por dose",
+              "Disponível nas 3 lojas"
+            ],
+            "cons": [
+              "Pacote grande: só vale se você vai usar com regularidade"
+            ]
           }
+        ]
+      },
+      {
+        "type": "section",
+        "title": "Como escolher uma boa creatina",
+        "paragraphs": [
+          "Para a maioria das pessoas, a forma mais estudada e a mais simples é a creatina monohidratada pura. Antes de comprar, vale conferir alguns pontos:"
+        ],
+        "bullets": [
+          "Prefira creatina monohidratada pura, sem mistura com outros ingredientes que você não precisa.",
+          "Compare o custo por dose, não o preço do pote: potes de 1 kg costumam sair mais baratos por dose.",
+          "Veja se o fabricante informa análise ou laudo de pureza e se o rótulo traz lote, validade e registro. Selos de qualidade, como o Creapure, indicam um tipo de matéria-prima, mas não são obrigatórios.",
+          "Escolha o tamanho que você consegue usar com regularidade antes de vencer.",
+          "Desconfie de preços muito abaixo da faixa: confira vendedor, avaliações e se o produto é original."
         ]
       },
       {
@@ -271,6 +345,43 @@
         }
       },
       {
+        "type": "faq",
+        "title": "Perguntas frequentes sobre creatina",
+        "items": [
+          {
+            "q": "Preciso fazer saturação?",
+            "a": "Não é obrigatório. A fase de saturação, com doses mais altas por alguns dias, enche os estoques mais rápido, mas o uso diário de 3 a 5 g chega ao mesmo ponto em algumas semanas. Qualquer estratégia deve ser combinada com um profissional de saúde."
+          },
+          {
+            "q": "Creatina engorda ou causa retenção de líquido?",
+            "a": "Pode haver um pequeno ganho de peso nas primeiras semanas, ligado à água dentro dos músculos. Isso não é gordura corporal."
+          },
+          {
+            "q": "Posso tomar todos os dias?",
+            "a": "Em estudos com adultos saudáveis, o uso diário nas doses habituais foi bem tolerado. Quem tem doença renal ou usa medicamentos deve conversar com um médico antes de começar."
+          },
+          {
+            "q": "Qual é o melhor horário para tomar?",
+            "a": "Não há um horário comprovadamente melhor. O mais importante é tomar todos os dias, no horário que ficar mais fácil de manter."
+          },
+          {
+            "q": "Mulheres podem tomar creatina?",
+            "a": "Adultas saudáveis podem usar, seguindo as mesmas orientações gerais. Gestantes e lactantes devem consultar um médico antes."
+          },
+          {
+            "q": "Precisa tomar com algum alimento específico?",
+            "a": "Não é necessário. Você pode misturar em água, suco ou na sua bebida habitual."
+          }
+        ]
+      },
+      {
+        "type": "callout",
+        "title": "Aviso de saúde",
+        "paragraphs": [
+          "Este conteúdo é informativo e não substitui a orientação de um médico ou nutricionista. Procure um profissional antes de usar suplementos se você tem doença renal ou outra condição de saúde, usa medicamentos, está grávida ou amamentando, ou tem menos de 18 anos."
+        ]
+      },
+      {
         "type": "related-offers",
         "topic": "creatina",
         "title": "Ofertas recentes de creatina no Despencou"
@@ -284,8 +395,8 @@
         "caption": "Participação gratuita"
       }
     ],
-    "seo_title": "Quais são as melhores creatinas de 2026? Veja a lista.",
-    "updated_at": "2026-10-16T16:45:23Z",
+    "seo_title": "Melhores creatinas de 2026: comparativo com preço por dose",
+    "updated_at": "2026-12-20T03:40:00Z",
     "layout": "editorial",
     "cover": {
       "src": "/assets/blog/creatinas-2026/capa-preparo-creatina.webp",

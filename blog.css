@@ -131,3 +131,26 @@ html,body{overflow-x:hidden}
 .blog-related-offers li:last-child{border-bottom:0}
 .blog-related-offers a{font-weight:700;line-height:1.45}
 .blog-related-offers span{display:block;color:var(--mut);font-size:14px;margin-top:5px}
+
+/* Post de creatina: comparativo, selos, prós/contras, FAQ e aviso de saúde. */
+.blog-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:14px 0;-webkit-overflow-scrolling:touch}
+.blog-table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+.blog-table th,.blog-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.blog-table thead th{background:var(--soft);font-weight:700;white-space:nowrap}
+.blog-table tbody th{font-weight:700}
+.blog-table tbody tr:last-child th,.blog-table tbody tr:last-child td{border-bottom:0}
+.blog-table-wrap:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.blog-badge{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:12.5px;font-weight:800;color:var(--ink)}
+.blog-proscons{list-style:none;padding:0!important;margin:6px 0 10px!important;font-size:14px;line-height:1.5}
+.blog-proscons li{margin:4px 0}
+.blog-proscons .pro span{color:#1faa59;font-weight:800}
+.blog-proscons .con span{color:var(--mut);font-weight:800}
+.blog-price small{display:block;margin-top:2px;font-size:12.5px;color:var(--mut);font-weight:500}
+.blog-faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.blog-faq summary{font-weight:700;font-size:16px;cursor:pointer;line-height:1.5}
+.blog-faq details p{margin:10px 0 0;color:var(--mut)}
+.blog-callout{border:1px solid #ecd48a;background:var(--soft);border-radius:14px;padding:16px 18px}
+.blog-callout h2{font-size:20px!important}
+.blog-callout p{font-size:14px;margin:6px 0 0}
+@media(max-width:640px){.blog-table{font-size:13px}}
+.blog-jump{background:var(--ink);color:var(--bg)!important;font-size:14px}
