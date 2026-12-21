@@ -26,7 +26,7 @@ const group='<div class="feedcta"><h3>Receba antes de acabar</h3><div>As ofertas
 function homeCouponCard(item,today){
  const value=String(item.title||'').match(/\d+\s*%|R\$\s*[\d.,]+/);
  const imported=item.source==='ml-coupon-page';
- const title=imported?mlCoupons.categoryLabel(item):item.title;
+ const title=imported?mlCoupons.categoryLabel(item):(mlCoupons.displayTitle?mlCoupons.displayTitle(item):item.title);
  const codeText=item.code||'';
  const destination=item.store==='Mercado Livre'?mlCoupons.destination:item.url;
  let meta='';

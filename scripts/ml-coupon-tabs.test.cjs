@@ -66,3 +66,23 @@ test('Shopee coupons disappear from both tabs at midnight in Sao Paulo; Amazon k
  assert.equal(ml.storeSection([amazon],'Amazon','all','2026-10-15').length,1);
  assert.equal(ml.storeSection([amazon],'Amazon','today','2026-10-15').length,0);
 });
+
+test('Telegram ML coupons extract per-coupon and section categories from description',()=>{
+ const boasFestas={
+  id:'tg-30313-coupon-0',kind:'coupon',store:'Mercado Livre',code:'BOASFESTAS',
+  title:'10% OFF a partir de R$10, limitado a R$300',
+  description:'CUPOM DO MERCADO LIVRE\n\n🎟️ BOASFESTAS\n-Em produtos de LOJAS OFICIAIS\n10% OFF a partir de R$10, limitado a R$300\n\n⭐️Anúncio | Mercado Livre\n Ative no link para resgatar: https://mercadolivre.com/sec/2ztZo61'
+ };
+ assert.equal(ml.telegramCategory(boasFestas),'Em produtos de LOJAS OFICIAIS');
+ assert.equal(ml.displayTitle(boasFestas),'10% OFF a partir de R$10, limitado a R$300 · Em produtos de LOJAS OFICIAIS');
+ assert.equal(ml.categoryLabel(boasFestas),'Em produtos de LOJAS OFICIAIS');
+
+ const multiDesc='CUPOM DO MERCADO LIVRE\n\n🎟️ MELI3E\nR$40 OFF acima de R$399\n\n🎟️ JCMELI\n-Em produtos de AUTO E FERAMENTAS\n15% OFF, limitado a R$40 OFF\n\n🎟️ SEM_CAT\n10% OFF acima de R$99';
+ assert.equal(ml.telegramCategory({...boasFestas,code:'MELI3E',title:'R$40 OFF acima de R$399',description:multiDesc}),'');
+ assert.equal(ml.telegramCategory({...boasFestas,code:'JCMELI',title:'15% OFF, limitado a R$40 OFF',description:multiDesc}),'Em produtos de AUTO E FERAMENTAS');
+ assert.equal(ml.telegramCategory({...boasFestas,code:'SEM_CAT',title:'10% OFF acima de R$99',description:multiDesc}),'');
+
+ const sectionDesc='CUPOM DO MERCADO LIVRE\n\n💻 TECNOLOGIA E CASA\n\n🎟️ PROMOMELI\n8% OFF a partir de R$199\n\n🎟️ OFERTATECHCASA\n10% OFF a partir de R$199';
+ assert.equal(ml.telegramCategory({...boasFestas,code:'PROMOMELI',title:'8% OFF a partir de R$199',description:sectionDesc}),'TECNOLOGIA E CASA');
+ assert.equal(ml.telegramCategory({...boasFestas,code:'OFERTATECHCASA',title:'10% OFF a partir de R$199',description:sectionDesc}),'TECNOLOGIA E CASA');
+});

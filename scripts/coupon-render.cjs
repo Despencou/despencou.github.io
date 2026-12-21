@@ -34,7 +34,7 @@ function render(template,feed,store='',now=new Date()){
     .replace(/<script src="\/(?:oferta|payment-parser|offer-community).js[^>]*><\/script>/g,'')
     .replace(/href="\/#cupons"/g,'href="/cupons/"')
     .replace('<a href="/cupons/" data-tab="cupons">','<a class="on" href="/cupons/" data-tab="cupons" aria-current="page">')
-    .replace('</body>',()=>`<script id="coupon-page-data" type="application/json">${seed}</script><script src="/ml-coupon-tabs.js?v=horario-cupons-20261105"></script><script src="/coupon-pages.js?v=cupons-ux-20261213-3"></script></body>`);
+    .replace('</body>',()=>`<script id="coupon-page-data" type="application/json">${seed}</script><script src="/ml-coupon-tabs.js?v=tg-cat-20261221"></script><script src="/coupon-pages.js?v=tg-cat-20261221"></script></body>`);
   return {url,html};
 }
 module.exports={render};

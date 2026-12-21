@@ -276,7 +276,7 @@
     const card=element('article','cp');
     const value=item.title.match(/\d+\s*%|R\$\s*[\d.,]+/);card.append(element('b',null,value?value[0]:'Cupom'));
     const imported=item.source==='ml-coupon-page';
-    const title=imported?ML.categoryLabel(item):item.title;
+    const title=imported?ML.categoryLabel(item):(ML.displayTitle?ML.displayTitle(item):item.title);
     const codeText=item.code||(item.store==='Shopee'?item.title.match(/[-–:]\s*((?=[A-Z0-9_-]*[A-Z])[A-Z0-9][A-Z0-9_-]{3,29})\s*$/)?.[1]:null);
     const body=element('div');body.append(element('strong',null,item.store),element('p','coupon-title',title));
     if(imported){

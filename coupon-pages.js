@@ -31,7 +31,7 @@
       const stripped=title.replace(new RegExp(`\\s*[-–:]\\s*${escaped}\\s*$`,'i'),'').trim();
       if(stripped)title=stripped;
     }
-    return title;
+    return ML.displayTitle?ML.displayTitle(item,title):title;
   }
   function card(item,today=ML.day()){
     const imported=ML.imported(item),value=item.title.match(/\d+\s*%|R\$\s*[\d.,]+/),coupon=code(item);
