@@ -3,7 +3,7 @@
     "slug": "como-usar-cupons-shopee-mercado-livre",
     "title": "Como usar cupons na Shopee e no Mercado Livre",
     "seo_title": "Como usar cupons na Shopee e no Mercado Livre: passo a passo",
-    "description": "Aprenda a resgatar e aplicar cupons na Shopee e no Mercado Livre, com imagens e um passo a passo para conferir o desconto antes de pagar.",
+    "description": "Passo a passo com imagens para usar cupons na Shopee e no Mercado Livre: onde colar o código, como resgatar pelo link e o que fazer quando o desconto não aparece.",
     "category": "Cupons · Passo a passo",
     "author": "Equipe Despencou",
     "author_type": "Organization",
@@ -11,9 +11,31 @@
     "published_at": "2026-11-02T12:00:00-03:00",
     "layout": "editorial",
     "paragraphs": [
-      "Pegou uma oferta no grupo e não sabe onde colocar o cupom? Veja como resgatar o benefício, aplicar o código e conferir o preço final nas duas lojas."
+      "Pegou uma oferta no grupo e não sabe onde colocar o cupom? Aqui está o passo a passo para resgatar o benefício, aplicar o código e conferir o preço final nas duas lojas, sem erro.",
+      "Leva menos de um minuto: o segredo é saber se a oferta trouxe um código para copiar ou um link para resgatar, e sempre conferir o total antes de pagar."
     ],
     "blocks": [
+      {
+        "type": "callout",
+        "title": "Resumo rápido",
+        "paragraphs": [
+          "Mercado Livre: copie o código, abra o produto, vá ao carrinho ou ao pagamento e use “Inserir código do cupom”.",
+          "Shopee: se houver link de resgate, abra e resgate primeiro; depois selecione o cupom na hora de pagar.",
+          "Nas duas lojas, confirme no resumo da compra se o desconto entrou antes de finalizar."
+        ]
+      },
+      {
+        "type": "section",
+        "title": "Código ou link de resgate: qual a diferença?",
+        "paragraphs": [
+          "Nas ofertas do grupo, o cupom aparece de duas formas. Entender qual delas você recebeu evita a maior parte dos erros."
+        ],
+        "bullets": [
+          "Código (ex.: um texto em letras maiúsculas): você copia e cola no campo de cupom da loja, geralmente no carrinho ou no pagamento.",
+          "Link de resgate: você abre o link antes de comprar e resgata o cupom na sua conta; depois ele aparece disponível na hora de pagar.",
+          "Desconto direto no produto: alguns descontos já aparecem no preço ou na página do produto, sem código. Nesse caso, basta conferir o valor final."
+        ]
+      },
       {
         "type": "steps",
         "title": "Como usar cupons no Mercado Livre",
@@ -21,12 +43,12 @@
         "items": [
           {
             "title": "Copie o cupom e abra o link do produto",
-            "text": "",
+            "text": "Toque para copiar o código que aparece na oferta (nos posts do Telegram, tocar no código já o copia) e abra o link do produto. Guarde o código: você vai colá-lo mais adiante.",
             "images": []
           },
           {
             "title": "Toque em “Ir para produto”",
-            "text": "",
+            "text": "Na página da oferta, toque em “Ir para produto” para abrir o anúncio no aplicativo ou no navegador.",
             "images": [
               {
                 "src": "/assets/blog/como-usar-cupons/mercado-livre-ir-para-produto.jpg",
@@ -36,7 +58,7 @@
           },
           {
             "title": "Adicione ao carrinho ou compre agora",
-            "text": "",
+            "text": "Escolha a variação do produto (cor, tamanho, voltagem), se houver, e toque em “Comprar agora” ou “Adicionar ao carrinho”. Os dois caminhos levam à tela onde o cupom pode ser aplicado.",
             "images": [
               {
                 "src": "/assets/blog/como-usar-cupons/mercado-livre-comprar-ou-carrinho.jpg",
@@ -79,7 +101,7 @@
         "items": [
           {
             "title": "Resgate antes de comprar",
-            "text": "",
+            "text": "Abra o link de resgate da oferta e toque no botão do cupom (por exemplo, “Quero”) para ele ficar salvo na sua conta. Sem esse passo, o cupom não aparece na hora de pagar.",
             "images": [
               {
                 "src": "/assets/blog/como-usar-cupons/shopee-passo-3.webp",
@@ -89,7 +111,7 @@
           },
           {
             "title": "Selecione o desconto no carrinho",
-            "text": "",
+            "text": "Depois, abra o produto, adicione ao carrinho e, antes de finalizar, procure a área de cupons ou “Cupom de Desconto” para selecionar o cupom resgatado ou inserir o código.",
             "images": [
               {
                 "src": "/assets/blog/como-usar-cupons/shopee-passo-5.webp",
@@ -99,7 +121,7 @@
           },
           {
             "title": "Confira o total antes de pagar",
-            "text": "",
+            "text": "No resumo da compra, confira se o desconto foi aplicado e revise o valor total, o frete e a forma de pagamento antes de confirmar.",
             "images": [
               {
                 "src": "/assets/blog/como-usar-cupons/shopee-passo-1.webp",
@@ -118,10 +140,50 @@
       },
       {
         "type": "section",
-        "title": "O cupom não entrou?",
+        "title": "Dicas para não perder o desconto",
+        "bullets": [
+          "Resgate ou copie o cupom antes de ir para o pagamento: depois de finalizar o pedido, não dá para aplicar.",
+          "Confira o valor mínimo de compra e o limite de desconto: alguns cupons só valem acima de um certo valor ou têm um teto de economia.",
+          "Veja se o cupom vale para o produto: há cupons só para categorias, lojas oficiais ou itens selecionados.",
+          "Cupons de “saiu hoje” costumam ter uso limitado. Se a oferta te interessa, use logo."
+        ]
+      },
+      {
+        "type": "section",
+        "title": "O cupom não entrou? Veja o que conferir",
         "paragraphs": [
-          "Confira a validade, o valor mínimo, os produtos participantes e a forma de pagamento exigida. Alguns cupons têm quantidade limitada de usos e podem acabar antes do prazo. Se o desconto não aparecer no total, não finalize contando com ele.",
+          "Antes de desistir, revise estes pontos. Se o desconto não aparecer no total, não finalize contando com ele.",
           "Os nomes dos botões podem variar conforme a versão do aplicativo. O importante é confirmar o desconto no resumo da compra."
+        ],
+        "bullets": [
+          "Validade: o cupom pode ter expirado ou esgotado antes do prazo anunciado.",
+          "Valor mínimo: o carrinho precisa atingir o mínimo exigido.",
+          "Produtos participantes: o item pode não estar na seleção do cupom.",
+          "Forma de pagamento: alguns cupons exigem um meio de pagamento específico.",
+          "Resgate: na Shopee, confirme se o cupom foi resgatado antes de ir ao carrinho.",
+          "Digitação: confira se o código foi copiado completo, sem espaços sobrando."
+        ]
+      },
+      {
+        "type": "faq",
+        "title": "Perguntas frequentes sobre cupons",
+        "items": [
+          {
+            "q": "Posso usar mais de um cupom na mesma compra?",
+            "a": "Depende da loja e das regras de cada cupom. Em geral, o resumo da compra mostra quais descontos foram aplicados; confira os valores antes de pagar."
+          },
+          {
+            "q": "Por que o cupom funcionou para outra pessoa e não para mim?",
+            "a": "Alguns cupons dependem da conta, do produto, do valor do carrinho ou da forma de pagamento. A disponibilidade é confirmada pela loja."
+          },
+          {
+            "q": "O cupom aparece como “indisponível”. O que fazer?",
+            "a": "Ele pode ter esgotado ou expirado. Confira a validade e procure outro cupom ativo em nossa página de cupons."
+          },
+          {
+            "q": "Preciso pagar algo para usar os cupons do Despencou?",
+            "a": "Não. O grupo e o site são gratuitos. Ao comprar pelos links, podemos receber uma comissão, sem custo extra para você."
+          }
         ]
       },
       {
@@ -133,7 +195,8 @@
         "caption": "Participação gratuita"
       }
     ],
-    "thumbnail": "/assets/blog/como-usar-cupons/capa-cupons.svg"
+    "thumbnail": "/assets/blog/como-usar-cupons/capa-cupons.svg",
+    "updated_at": "2026-12-27T13:40:00-03:00"
   },
   {
     "slug": "melhores-creatinas-2026",
